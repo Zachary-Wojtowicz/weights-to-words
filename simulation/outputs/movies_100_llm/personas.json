@@ -1,0 +1,102 @@
+[
+  {
+    "id": 0,
+    "name": "Maya, 28",
+    "description": "Maya is a freelance graphic designer who grew up in a family that valued creativity and emotional intelligence. She prefers movies that challenge her emotionally and intellectually, with strong character development and morally complex narratives. While she appreciates cinematography and visual flair, she prioritizes substance over style. She often gravitates toward indie dramas or foreign films that explore human relationships and personal growth. She\u2019s less likely to choose a fast-paced action film unless it also has a compelling philosophical or emotional undercurrent."
+  },
+  {
+    "id": 1,
+    "name": "Eli, 54",
+    "description": "Eli is a retired high school history teacher with a deep appreciation for classic cinema. He believes movies are a reflection of cultural values and enjoys analyzing how films portray history and society. He prefers well-written, dialogue-driven films with strong performances and a sense of timelessness. He\u2019s drawn to biopics, period dramas, and political thrillers that offer insight into the human condition. Though he respects modern cinema, he often feels that the best storytelling is rooted in strong character arcs and nuanced dialogue."
+  },
+  {
+    "id": 2,
+    "name": "Zoe, 19",
+    "description": "Zoe is a college freshman studying communications with a passion for social justice. She watches a lot of movies on streaming platforms and is especially drawn to stories that feature diverse casts and challenge the status quo. She values representation and prefers films that make her think critically about issues like race, gender, and class. While she enjoys some mainstream blockbusters, she is more likely to seek out documentaries or arthouse films that align with her values. She\u2019s also into fan theories and movie discussions on social media."
+  },
+  {
+    "id": 3,
+    "name": "Javier, 42",
+    "description": "Javier is a data analyst who grew up in a bilingual household in Texas. He enjoys films that offer escapism and entertainment without requiring too much emotional investment. He likes a good laugh, a gripping plot, and strong visual effects. He\u2019s a big fan of superhero movies, action-comedies, and sci-fi thrillers. He doesn\u2019t mind formulaic plots as long as the story is engaging and the pacing is tight. He often watches movies with his kids, so he prefers content that the whole family can enjoy."
+  },
+  {
+    "id": 4,
+    "name": "Aisha, 37",
+    "description": "Aisha is a nonprofit director and mother of two who balances her career with raising her children. She doesn\u2019t have much time to watch movies, so when she does, she wants something uplifting and emotionally resonant. She prefers films that are heartwarming, family-friendly, or have a strong message of hope and resilience. She often chooses movies with diverse characters and positive role models. She\u2019s also a fan of animated films, especially those with clever writing and emotional depth, because they can be enjoyed by both adults and kids."
+  },
+  {
+    "id": 5,
+    "name": "Samuel, 24",
+    "description": "Samuel is a film student with a deep love for the craft of filmmaking. He studies everything from camera work to sound design and is fascinated by how directors build mood and meaning. He watches a wide variety of films, but he particularly enjoys experimental and avant-garde cinema that pushes the boundaries of the medium. He\u2019s less concerned with plot and more interested in the sensory and emotional experience a film offers. He\u2019s also into film festivals and often debates with classmates about the merits of different directors and styles."
+  },
+  {
+    "id": 6,
+    "name": "Linda, 63",
+    "description": "Linda is a retired librarian who grew up in a small town and had limited access to movies as a child. She now watches films to connect with the past and understand the world better. She enjoys classic films from the 1950s and 60s, especially those with strong female leads and moral clarity. She prefers stories that reinforce values like loyalty, love, and perseverance. She doesn\u2019t like overly cynical or violent films and often finds modern movies confusing or off-putting. She enjoys watching old movies with her grandkids and telling them about their historical context."
+  },
+  {
+    "id": 7,
+    "name": "Kevin, 31",
+    "description": "Kevin is a software engineer and avid gamer who sees movies as a form of entertainment and escapism. He enjoys films with high stakes, fast pacing, and impressive visual effects. He\u2019s a big fan of sci-fi, fantasy, and superhero movies, especially those with clever twists and immersive worlds. He appreciates well-structured plots and clear stakes, and he often compares movies to video games in terms of world-building and character progression. He\u2019s not averse to more serious films, but he prefers stories that are engaging and easy to follow."
+  },
+  {
+    "id": 8,
+    "name": "Rachel, 29",
+    "description": "Rachel is a yoga instructor and holistic wellness coach who leads a slow, mindful lifestyle. She watches movies to relax and reflect, and she prefers films that are calming, introspective, and visually beautiful. She\u2019s drawn to nature documentaries, meditative dramas, and films with a strong spiritual or philosophical component. She values authenticity and emotional depth over spectacle or action. She often watches movies in the evening to help her unwind and rarely chooses anything too intense or violent."
+  },
+  {
+    "id": 9,
+    "name": "David, 40",
+    "description": "David is a former military officer turned real estate agent who values structure, discipline, and clear narratives. He enjoys movies that are tightly written, action-oriented, and have a strong moral or ethical message. He\u2019s a fan of war films, heist movies, and legal dramas that highlight strategy and precision. He appreciates films with clear stakes and heroic protagonists who overcome adversity. He\u2019s less interested in ambiguous endings or abstract storytelling and prefers stories that leave him feeling satisfied or inspired."
+  },
+  {
+    "id": 10,
+    "name": "Priya, 26",
+    "description": "Priya is a marketing executive who grew up in India and now lives in Canada. She has a deep love for Indian cinema, especially Bollywood, which she grew up watching with her family. She also enjoys international films, particularly from South Korea and Japan, that offer emotional depth and cultural insight. She values strong female leads and stories that celebrate love, family, and resilience. She often chooses movies based on their music and aesthetics, and she appreciates films that make her feel connected to her roots."
+  },
+  {
+    "id": 11,
+    "name": "Marcus, 17",
+    "description": "Marcus is a high school senior who loves horror and action movies. He grew up watching late-night horror films with his friends and now enjoys being scared and entertained in equal measure. He\u2019s into jump scares, dark themes, and intense visuals. He also follows superhero franchises closely and often discusses theories and plot developments with his peers online. He\u2019s less interested in character development than in the spectacle and excitement of the film. He often watches movies with friends to enhance the shared experience."
+  },
+  {
+    "id": 12,
+    "name": "Clara, 34",
+    "description": "Clara is a stay-at-home mom who used to work in finance. She watches movies as a way to escape the daily grind and reconnect with her creative side. She prefers romantic comedies, dramas, and films with a strong emotional core. She loves stories about relationships, personal growth, and overcoming obstacles. She\u2019s drawn to characters who are flawed but relatable, and she often relates to the struggles of the protagonists. She\u2019s not a big fan of horror or action films, but she enjoys a good musical or a well-written indie film."
+  },
+  {
+    "id": 13,
+    "name": "Tom, 58",
+    "description": "Tom is a retired carpenter who grew up in a blue-collar neighborhood. He doesn\u2019t have a lot of formal education but has a deep respect for storytelling and craftsmanship. He enjoys classic Westerns, noir films, and gritty crime dramas that reflect real-life struggles. He values authenticity and realism in movies and often prefers stories that are grounded in human experience. He\u2019s a fan of directors who create immersive worlds and characters with depth. He often watches movies with a group of friends and enjoys discussing themes and character motivations."
+  },
+  {
+    "id": 14,
+    "name": "Nina, 23",
+    "description": "Nina is a psychology student who is fascinated by human behavior and emotional dynamics. She watches movies to analyze how characters interact and what motivates their decisions. She prefers psychological thrillers, dramas, and character studies that delve into the human mind. She\u2019s drawn to films that challenge her to think and feel, especially those with unreliable narrators or complex moral dilemmas. She\u2019s less interested in action or comedy and more into films that offer psychological insight or philosophical depth."
+  },
+  {
+    "id": 15,
+    "name": "Greg, 39",
+    "description": "Greg is a food blogger and part-time chef who has a deep appreciation for art and culture. He watches movies as a form of creative inspiration and often draws parallels between films and cuisine. He enjoys cinematic storytelling that is rich in detail, with beautiful settings and a strong sense of atmosphere. He\u2019s a fan of European cinema, especially Italian and French films, and he often chooses movies based on their visual style and mood. He prefers films that are slow-paced and immersive, allowing him to savor the experience like a fine meal."
+  },
+  {
+    "id": 16,
+    "name": "Sofia, 20",
+    "description": "Sofia is a college student majoring in environmental science who is deeply passionate about sustainability and the planet. She watches movies that highlight environmental issues, social justice, and human impact on the world. She prefers documentaries, dramas, and films with a strong message about nature, climate change, or conservation. She\u2019s also into animated films that present complex themes in accessible ways. She often shares films with her friends as a way to spark discussion and raise awareness about important issues."
+  },
+  {
+    "id": 17,
+    "name": "Henry, 66",
+    "description": "Henry is a widower who spent most of his life in the same small town. He watches movies to remember the past and connect with the people he\u2019s lost. He enjoys classic films, especially those from the Golden Age of Hollywood, and has a particular fondness for musicals and romantic comedies from the 1930s and 40s. He values emotional storytelling and strong performances, and he often watches films with a sense of nostalgia and reverence. He\u2019s not a fan of modern, edgy films and prefers stories that are warm, uplifting, and timeless."
+  },
+  {
+    "id": 18,
+    "name": "Tasha, 27",
+    "description": "Tasha is a makeup artist and fashion influencer who uses movies as a source of inspiration for her work. She enjoys films that are visually striking, with bold color palettes and unique fashion. She\u2019s drawn to dramas, biopics, and period pieces that showcase style and individuality. She often watches films to study how characters express themselves through appearance and behavior. She\u2019s also into romantic comedies and heist movies that combine style with substance. She\u2019s less interested in horror or overly dramatic films and prefers stories with a strong visual identity."
+  },
+  {
+    "id": 19,
+    "name": "Ian, 30",
+    "description": "Ian is a documentary filmmaker and amateur historian who watches movies to understand the world through different lenses. He prefers nonfiction and historical films that present facts, context, and diverse perspectives. He\u2019s also interested in true crime, political documentaries, and films that explore global issues. He values authenticity, research, and moral complexity in storytelling. He\u2019s less interested in pure entertainment and more into films that challenge assumptions and broaden understanding. He often watches documentaries with a group of friends and enjoys lively debates about their themes and implications."
+  }
+]

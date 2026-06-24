@@ -1,0 +1,101 @@
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Per-dimension basis evaluation for Moral dilemmas (the deployed $K{=}10$ basis). Rows are ordered by in-corpus projection variance. \textit{var.} is the dimension's share of total choice variance; \textit{indep.} is per-dimension independence (1 = uncorrelated with the rest of $V$, 0 = redundant); \textit{cum.\ $r_j$} is the cumulative rank-$j$ ratio against the PCA optimum (100\% = full overlap with the top-$j$ PCA subspace). \textit{cos.} is the cosine between the ridge-fit direction $v_k$ and a contrastive mean-difference vector (mean of the top-scoring options minus mean of the bottom-scoring), as a sanity check that ridge fitting recovers the same direction the corpus extremes suggest.}
+  \label{tab:perdim-dailydilemmas}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r r r r@{}}
+    \toprule
+    rank & dimension & var. & indep. & cum.\ $r_j$ & cos. \\
+    \midrule
+    1 & Privacy & 2.23\% & 0.873 & 57.6\% & 0.80 \\
+    2 & Formality Avoidance & 1.88\% & 0.855 & 55.8\% & 0.83 \\
+    3 & Tradition Adherence & 1.86\% & 0.900 & 56.2\% & 0.83 \\
+    4 & Financial Prudence & 1.66\% & 0.923 & 55.6\% & 0.79 \\
+    5 & Efficiency & 1.58\% & 0.756 & 55.8\% & 0.72 \\
+    6 & Decisiveness & 1.57\% & 0.882 & 56.1\% & 0.75 \\
+    7 & Moral Integrity & 1.56\% & 0.960 & 56.6\% & 0.78 \\
+    8 & Creativity & 1.50\% & 0.872 & 57.4\% & 0.77 \\
+    9 & Social Harmony & 1.27\% & 0.850 & 57.5\% & 0.76 \\
+    10 & Structure Preference & 1.26\% & 0.889 & 57.8\% & 0.76 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Per-dimension basis evaluation for Movies (the deployed $K{=}10$ basis). Rows are ordered by in-corpus projection variance. \textit{var.} is the dimension's share of total choice variance; \textit{indep.} is per-dimension independence (1 = uncorrelated with the rest of $V$, 0 = redundant); \textit{cum.\ $r_j$} is the cumulative rank-$j$ ratio against the PCA optimum (100\% = full overlap with the top-$j$ PCA subspace). \textit{cos.} is the cosine between the ridge-fit direction $v_k$ and a contrastive mean-difference vector (mean of the top-scoring options minus mean of the bottom-scoring), as a sanity check that ridge fitting recovers the same direction the corpus extremes suggest.}
+  \label{tab:perdim-movies-100}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r r r r@{}}
+    \toprule
+    rank & dimension & var. & indep. & cum.\ $r_j$ & cos. \\
+    \midrule
+    1 & Humor Intensity & 2.18\% & 0.739 & 43.0\% & 0.68 \\
+    2 & Action Intensity & 1.91\% & 0.796 & 42.6\% & 0.62 \\
+    3 & Emotional Depth & 1.89\% & 0.744 & 44.5\% & 0.57 \\
+    4 & Suspense/Atmosphere & 1.84\% & 0.779 & 46.0\% & 0.70 \\
+    5 & Sci-Fi/Fantasy Worldbuilding & 1.55\% & 0.839 & 46.0\% & 0.56 \\
+    6 & Family-Friendly Content & 1.32\% & 0.899 & 45.7\% & 0.65 \\
+    7 & Visual Spectacle & 1.26\% & 0.822 & 45.9\% & 0.63 \\
+    8 & Historical Authenticity & 1.25\% & 0.848 & 46.2\% & 0.57 \\
+    9 & Adventure Scope & 1.23\% & 0.893 & 46.6\% & 0.59 \\
+    10 & Survival/Stress Scenarios & 1.06\% & 0.986 & 46.8\% & 0.57 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Per-dimension basis evaluation for Wines (the deployed $K{=}15$ basis). Rows are ordered by in-corpus projection variance. \textit{var.} is the dimension's share of total choice variance; \textit{indep.} is per-dimension independence (1 = uncorrelated with the rest of $V$, 0 = redundant); \textit{cum.\ $r_j$} is the cumulative rank-$j$ ratio against the PCA optimum (100\% = full overlap with the top-$j$ PCA subspace).}
+  \label{tab:perdim-wines-100}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r r r@{}}
+    \toprule
+    rank & dimension & var. & indep. & cum.\ $r_j$ \\
+    \midrule
+    1 & Traditional Style & 1.50\% & 0.851 & 36.9\% \\
+    2 & Sweetness & 1.49\% & 0.886 & 42.7\% \\
+    3 & Fruit Intensity & 1.39\% & 0.887 & 45.4\% \\
+    4 & Oak Influence & 1.36\% & 0.943 & 47.4\% \\
+    5 & Body and Structure & 1.31\% & 0.822 & 48.9\% \\
+    6 & Floral Aroma Intensity & 1.20\% & 0.898 & 49.7\% \\
+    7 & Tropical Aroma Intensity & 1.16\% & 0.850 & 50.3\% \\
+    8 & Value for Money & 1.10\% & 0.958 & 50.7\% \\
+    9 & Playfulness & 1.09\% & 0.951 & 51.2\% \\
+    10 & Earthy/Savory Character & 1.07\% & 0.849 & 51.7\% \\
+    11 & Effervescence & 1.05\% & 0.941 & 52.2\% \\
+    12 & Acidity & 1.00\% & 0.898 & 52.5\% \\
+    13 & Aromatic Complexity & 0.94\% & 0.950 & 52.7\% \\
+    14 & Aging Potential & 0.94\% & 0.940 & 52.9\% \\
+    15 & Sessionability & 0.91\% & 0.912 & 53.0\% \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Per-dimension basis evaluation for LLM responses (the deployed $K{=}15$ basis). Rows are ordered by in-corpus projection variance. \textit{var.} is the dimension's share of total choice variance; \textit{indep.} is per-dimension independence (1 = uncorrelated with the rest of $V$, 0 = redundant); \textit{cum.\ $r_j$} is the cumulative rank-$j$ ratio against the PCA optimum (100\% = full overlap with the top-$j$ PCA subspace).}
+  \label{tab:perdim-coalign-50}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r r r@{}}
+    \toprule
+    rank & dimension & var. & indep. & cum.\ $r_j$ \\
+    \midrule
+    1 & Practicality & 2.48\% & 0.380 & 29.0\% \\
+    2 & Authenticity & 1.84\% & 0.404 & 28.0\% \\
+    3 & Community Focus & 1.48\% & 0.536 & 26.3\% \\
+    4 & Structure & 0.85\% & 0.621 & 23.8\% \\
+    5 & Clarity & 0.78\% & 0.498 & 22.2\% \\
+    6 & Emotional Resonance & 0.52\% & 0.402 & 20.6\% \\
+    7 & Sustainability & 0.52\% & 0.647 & 19.4\% \\
+    8 & Historical Context & 0.51\% & 0.554 & 18.6\% \\
+    9 & Actionability & 0.47\% & 0.457 & 17.9\% \\
+    10 & Conciseness & 0.45\% & 0.470 & 17.3\% \\
+    11 & Formality & 0.37\% & 0.503 & 16.7\% \\
+    12 & Depth & 0.26\% & 0.660 & 16.1\% \\
+    13 & Descriptiveness & 0.23\% & 0.668 & 15.5\% \\
+    14 & Efficiency & 0.20\% & 0.609 & 15.0\% \\
+    15 & Creativity & 0.16\% & 0.688 & 14.4\% \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

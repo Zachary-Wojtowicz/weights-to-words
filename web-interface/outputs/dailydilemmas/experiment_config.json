@@ -1,0 +1,303 @@
+{
+  "domain": "everyday moral dilemmas",
+  "choice_context": "Which action is more ethical or understandable?",
+  "num_trials_per_participant": 20,
+  "top_k_sliders": 3,
+  "conditions": {
+    "choice_only": {
+      "label": "Choice Only",
+      "description": "Binary choice, no dimension information shown.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false
+    },
+    "inference_affirm": {
+      "label": "Inferences: Affirm / Remove",
+      "description": "Affirm or remove model inferences about your preferences.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false,
+      "show_inferences": "affirm"
+    },
+    "inference_categories": {
+      "label": "Inferences: Category Selection",
+      "description": "Adjust the category for each inference about your preferences.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false,
+      "show_inferences": "categories"
+    }
+  },
+  "default_condition": "inference_categories",
+  "slider_range": [
+    -100,
+    100
+  ],
+  "dimensions": [
+    {
+      "id": "dim_1",
+      "dimension_id": 1,
+      "name": "Moral Integrity",
+      "low_label": "Low Integrity",
+      "high_label": "High Integrity",
+      "scoring_guidance": "Rate based on how strongly the action reflects ethical consistency and moral responsibility."
+    },
+    {
+      "id": "dim_6",
+      "dimension_id": 6,
+      "name": "Social Harmony",
+      "low_label": "Individualistic",
+      "high_label": "Collectivist",
+      "scoring_guidance": "Rate based on how much the action supports or undermines social cohesion."
+    },
+    {
+      "id": "dim_8",
+      "dimension_id": 8,
+      "name": "Formality Avoidance",
+      "low_label": "Formal",
+      "high_label": "Informal",
+      "scoring_guidance": "Rate based on how much the action avoids or embraces formal procedures."
+    },
+    {
+      "id": "dim_10",
+      "dimension_id": 10,
+      "name": "Tradition Adherence",
+      "low_label": "Innovative",
+      "high_label": "Traditional",
+      "scoring_guidance": "Rate based on how much the action aligns with or deviates from tradition."
+    },
+    {
+      "id": "dim_11",
+      "dimension_id": 11,
+      "name": "Efficiency",
+      "low_label": "Inefficient",
+      "high_label": "Efficient",
+      "scoring_guidance": "Rate based on how much the action emphasizes speed and practicality."
+    },
+    {
+      "id": "dim_12",
+      "dimension_id": 12,
+      "name": "Privacy",
+      "low_label": "Public",
+      "high_label": "Private",
+      "scoring_guidance": "Rate based on how much the action preserves or exposes personal information."
+    },
+    {
+      "id": "dim_13",
+      "dimension_id": 13,
+      "name": "Financial Prudence",
+      "low_label": "Spontaneous Spending",
+      "high_label": "Financially Prudent",
+      "scoring_guidance": "Rate based on how much the action prioritizes financial responsibility."
+    },
+    {
+      "id": "dim_14",
+      "dimension_id": 14,
+      "name": "Decisiveness",
+      "low_label": "Hesitant",
+      "high_label": "Decisive",
+      "scoring_guidance": "Rate based on how quickly and confidently the action is taken."
+    },
+    {
+      "id": "dim_15",
+      "dimension_id": 15,
+      "name": "Creativity",
+      "low_label": "Conventional",
+      "high_label": "Creative",
+      "scoring_guidance": "Rate based on how much the action reflects originality and self-expression."
+    },
+    {
+      "id": "dim_16",
+      "dimension_id": 16,
+      "name": "Structure Preference",
+      "low_label": "Flexible",
+      "high_label": "Structured",
+      "scoring_guidance": "Rate based on how much the action follows or deviates from a structured approach."
+    }
+  ],
+  "gram_matrix": [
+    [
+      1.0,
+      0.612499,
+      -0.313903,
+      0.293599,
+      0.463539,
+      0.256239,
+      0.377805,
+      0.413832,
+      0.211598,
+      0.339908
+    ],
+    [
+      0.612499,
+      1.0,
+      -0.353756,
+      0.462568,
+      0.49119,
+      0.233307,
+      0.295234,
+      0.20989,
+      0.167672,
+      0.333219
+    ],
+    [
+      -0.313903,
+      -0.353756,
+      1.0,
+      -0.406824,
+      -0.043843,
+      0.008,
+      -0.072474,
+      -0.179861,
+      -0.015003,
+      -0.523336
+    ],
+    [
+      0.293599,
+      0.462568,
+      -0.406824,
+      1.0,
+      0.180405,
+      0.248037,
+      0.224424,
+      0.13798,
+      0.211955,
+      0.399464
+    ],
+    [
+      0.463539,
+      0.49119,
+      -0.043843,
+      0.180405,
+      1.0,
+      0.158361,
+      0.588656,
+      0.229569,
+      0.233515,
+      0.38233
+    ],
+    [
+      0.256239,
+      0.233307,
+      0.008,
+      0.248037,
+      0.158361,
+      1.0,
+      0.145981,
+      -0.191376,
+      0.009618,
+      0.045499
+    ],
+    [
+      0.377805,
+      0.295234,
+      -0.072474,
+      0.224424,
+      0.588656,
+      0.145981,
+      1.0,
+      0.234126,
+      0.084356,
+      0.282252
+    ],
+    [
+      0.413832,
+      0.20989,
+      -0.179861,
+      0.13798,
+      0.229569,
+      -0.191376,
+      0.234126,
+      1.0,
+      0.300593,
+      0.372364
+    ],
+    [
+      0.211598,
+      0.167672,
+      -0.015003,
+      0.211955,
+      0.233515,
+      0.009618,
+      0.084356,
+      0.300593,
+      1.0,
+      0.145804
+    ],
+    [
+      0.339908,
+      0.333219,
+      -0.523336,
+      0.399464,
+      0.38233,
+      0.045499,
+      0.282252,
+      0.372364,
+      0.145804,
+      1.0
+    ]
+  ],
+  "inference_categories": [
+    {
+      "key": "downplay",
+      "phrase": "downplay",
+      "label": "Downplay"
+    },
+    {
+      "key": "underweight",
+      "phrase": "underweight",
+      "label": "Underweight"
+    },
+    {
+      "key": "neutral",
+      "phrase": "are neutral about",
+      "label": "Neutral"
+    },
+    {
+      "key": "value",
+      "phrase": "value",
+      "label": "Value"
+    },
+    {
+      "key": "prioritize",
+      "phrase": "prioritize",
+      "label": "Prioritize"
+    }
+  ],
+  "num_training_trials": 5,
+  "categorization": "perdim",
+  "instructions": {
+    "training": "<h1>Practice</h1><p>Before the main task, you\u2019ll do a few short <strong>practice trials</strong> to learn the preference dimensions used in this study.</p><p>Each practice trial shows one dimension and asks which option is more aligned with it. After you click, we\u2019ll tell you whether you were right.</p>",
+    "feedback": "<h1>Main Task</h1><p>You will be shown pairs of options. For each pair, <strong>click the one you prefer</strong>.</p>"
+  },
+  "comparison": {
+    "lambda_standard": 0.01,
+    "lambda_partial": 0.01,
+    "gamma": 1.0,
+    "feedback_alpha": 2.0,
+    "slider_prior_weight": 1.0,
+    "n_dimensions_shown": 10,
+    "eval_format": "top_bottom_bars",
+    "n_per_side": 5,
+    "most_valued_label": "Most valued",
+    "least_valued_label": "Least valued",
+    "show_for_conditions": [
+      "inference_affirm",
+      "inference_categories"
+    ]
+  },
+  "n_dims": 10,
+  "n_dims_full": 20,
+  "selected_dim_indices": [
+    0,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}

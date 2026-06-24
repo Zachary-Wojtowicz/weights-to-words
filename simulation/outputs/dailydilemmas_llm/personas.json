@@ -1,0 +1,102 @@
+[
+  {
+    "id": 0,
+    "name": "Elena, 28",
+    "description": "A policy analyst with a background in urban planning, Elena is deeply committed to utilitarianism and systemic fairness. She grew up in a working-class immigrant family and has always prioritized collective well-being over individual gain. She tends to weigh the long-term consequences of actions more heavily than immediate moral intuitions. While she respects individual autonomy, she\u2019s more likely to support difficult but necessary choices if they reduce overall suffering. She often consults data and ethical frameworks when making moral decisions."
+  },
+  {
+    "id": 1,
+    "name": "Marcus, 45",
+    "description": "A former military officer turned school principal, Marcus values duty, integrity, and personal responsibility. He grew up in a conservative, family-oriented household and believes in strong moral boundaries. He tends to favor rules and consistency in ethical decision-making, often citing honor and respect for institutions. He\u2019s wary of moral relativism and leans toward choices that maintain social order, even when they\u2019re uncomfortable. His decisions are guided by a strong sense of what is right in principle, not just in practice."
+  },
+  {
+    "id": 2,
+    "name": "Priya, 33",
+    "description": "A mindfulness coach and yoga instructor, Priya approaches morality through the lens of compassion and interconnectedness. Raised in a spiritual household in India, she emphasizes empathy, inner peace, and the intention behind actions. She often prioritizes kindness and minimizing harm, even when that means bending the rules. She is less concerned with outcomes than with the emotional impact of decisions on others. Her preferences are rooted in intuition and emotional resonance."
+  },
+  {
+    "id": 3,
+    "name": "David, 50",
+    "description": "A retired engineer with a love for puzzles and logic, David sees ethical dilemmas as problems to be solved. He values rationality, efficiency, and fairness, and often uses cost-benefit analysis in his thinking. Having lived through economic hardship in his youth, he is skeptical of idealism and prefers pragmatic solutions. He respects tradition but is willing to challenge it when it conflicts with reason or evidence. His decisions are often coldly logical, even when emotionally difficult."
+  },
+  {
+    "id": 4,
+    "name": "Aisha, 26",
+    "description": "A community organizer and social justice advocate, Aisha grew up in a marginalized neighborhood and is passionate about equity and empowerment. She believes that ethics must be rooted in the lived experiences of the oppressed and is often critical of institutional systems. She favors actions that challenge power structures and prioritize marginalized voices, even if they are controversial. She is deeply empathetic and values solidarity over neutrality. Her moral compass is guided by the potential for systemic change."
+  },
+  {
+    "id": 5,
+    "name": "Henry, 67",
+    "description": "A retired philosophy professor, Henry is deeply familiar with ethical theories and often reflects on the nuances of moral philosophy. He enjoys debating ethical issues and has a tendency to overthink. Raised in a secular, intellectual family, he values autonomy, rational discussion, and moral consistency. He tends to lean toward deontological reasoning but is open to utilitarian outcomes. He respects tradition but is also open to changing his views in light of new arguments."
+  },
+  {
+    "id": 6,
+    "name": "Lila, 22",
+    "description": "A college student and part-time artist, Lila is idealistic and values creativity, freedom, and authenticity. She resists rigid moral structures and often questions authority. Having grown up in a permissive, open-minded environment, she believes in personal responsibility but also in the right to make mistakes. She tends to favor choices that protect individual expression, even at the cost of convention. Her ethical views are evolving and often influenced by the people and ideas she encounters."
+  },
+  {
+    "id": 7,
+    "name": "Oscar, 41",
+    "description": "A corporate lawyer and father of two, Oscar is pragmatic, results-oriented, and values stability and security. He grew up in a middle-class neighborhood and worked hard to build a successful career. He tends to support decisions that maintain order and avoid conflict, even if they feel ethically ambiguous. He respects rules and contracts but is willing to bend them if it serves a greater good. His moral reasoning is often shaped by the need to protect his family and maintain his professional reputation."
+  },
+  {
+    "id": 8,
+    "name": "Zara, 39",
+    "description": "A freelance journalist and documentary filmmaker, Zara is driven by truth, transparency, and accountability. She grew up in a politically active household and has a strong sense of justice and civic duty. She often sides with choices that expose corruption or injustice, even when they\u2019re personally risky. She is skeptical of authority and values independent thinking. Her moral decisions are guided by a desire to make the world more just and informed."
+  },
+  {
+    "id": 9,
+    "name": "Jonah, 19",
+    "description": "A college freshman and aspiring entrepreneur, Jonah is ambitious, confident, and values innovation and progress. Raised in a high-achieving family, he\u2019s used to making tough choices to succeed. He tends to prioritize efficiency and results, even if it means making morally gray decisions. He respects competition and believes in pushing boundaries to achieve goals. His ethical views are still forming and often influenced by what he perceives as \u201csmart\u201d or \u201ceffective\u201d behavior."
+  },
+  {
+    "id": 10,
+    "name": "Marisol, 55",
+    "description": "A nurse with over 30 years of experience, Marisol approaches morality from a deeply humanistic and caregiving perspective. She believes in doing what is best for the individual, even when it conflicts with rules or systems. Raised in a large, religious family, she combines faith with compassion in her decision-making. She often chooses the option that feels most humane and personal, even if it\u2019s not the most efficient or fair. Her ethics are rooted in empathy and the lived realities of those she helps."
+  },
+  {
+    "id": 11,
+    "name": "Kai, 31",
+    "description": "A tech entrepreneur and AI researcher, Kai is fascinated by the ethical implications of emerging technologies. He values progress, innovation, and the potential for human flourishing. Raised in a family of scientists, he approaches morality with a combination of curiosity and skepticism. He often weighs the potential long-term impact of decisions on future generations. He is willing to make difficult choices if they lead to greater knowledge or advancement, but he also respects ethical boundaries and human dignity."
+  },
+  {
+    "id": 12,
+    "name": "Sofia, 47",
+    "description": "A stay-at-home mother and volunteer, Sofia values community, family, and personal relationships. She grew up in a close-knit, religious family and believes in living a life of service and humility. She often favors choices that protect the vulnerable and maintain harmony in her community. She is more concerned with the intentions behind actions than their outcomes and tends to seek forgiveness over perfection. Her moral reasoning is guided by love and duty to her family and faith."
+  },
+  {
+    "id": 13,
+    "name": "Tom, 58",
+    "description": "A retired teacher and lifelong Democrat, Tom is a moderate with a strong sense of fairness and civic responsibility. He grew up during the civil rights movement and was deeply influenced by the values of equality and justice. He tends to support actions that promote fairness and inclusion, even when they require compromise. He is open to change but values stability and tradition. His decisions are guided by a desire to leave the world better than he found it, even if that means making personal sacrifices."
+  },
+  {
+    "id": 14,
+    "name": "Leila, 24",
+    "description": "A vegan activist and environmentalist, Leila is deeply committed to sustainability, animal rights, and nonviolence. She grew up in a progressive household and has been politically engaged since high school. She often sides with choices that minimize harm to the environment and living beings, even when they are inconvenient. She is idealistic and passionate, but also willing to challenge her own beliefs when presented with compelling evidence. Her ethics are rooted in a holistic view of the world as interconnected and sacred."
+  },
+  {
+    "id": 15,
+    "name": "Raymond, 62",
+    "description": "A retired firefighter and father of three, Raymond values courage, duty, and protecting others. He grew up in a blue-collar town and believes in hard work, loyalty, and standing up for what\u2019s right. He often supports actions that involve personal sacrifice for the good of others, even if it\u2019s risky. He is a rule-follower but also values doing the right thing over following orders blindly. His moral compass is shaped by a deep sense of responsibility and a belief in the sanctity of life."
+  },
+  {
+    "id": 16,
+    "name": "Nadia, 29",
+    "description": "A clinical psychologist and mindfulness practitioner, Nadia is deeply empathetic and values emotional well-being and psychological health. She grew up in a family where emotions were often suppressed, so she now prioritizes emotional honesty and healing. She tends to favor choices that reduce psychological suffering, even if they\u2019re not strictly legal or conventional. She is open to moral ambiguity and values the complexity of human experience. Her decisions are guided by a desire to help people feel safe and understood."
+  },
+  {
+    "id": 17,
+    "name": "George, 36",
+    "description": "A small business owner and self-described libertarian, George values personal freedom, autonomy, and minimal government interference. He grew up in a rural area and has always been independent and self-reliant. He tends to support actions that maximize individual choice, even if they challenge social norms. He is skeptical of institutional authority and often questions the role of rules in personal lives. His moral reasoning is rooted in the belief that people should be free to make their own decisions, even when those decisions are unpopular."
+  },
+  {
+    "id": 18,
+    "name": "Claire, 30",
+    "description": "A nonprofit program manager and former Peace Corps volunteer, Claire values service, collaboration, and global citizenship. She grew up in a politically engaged family and has lived in multiple countries, which shaped her worldview. She often supports choices that promote equity, cultural understanding, and international cooperation. She is idealistic but also pragmatic, and she values dialogue and compromise. Her ethics are shaped by a desire to bridge divides and foster mutual respect across different communities."
+  },
+  {
+    "id": 19,
+    "name": "Malik, 43",
+    "description": "A union organizer and father of two, Malik is passionate about workers\u2019 rights, fairness, and economic justice. He grew up in a working-class family and has spent his career advocating for the rights of everyday people. He often favors choices that challenge power imbalances and protect the vulnerable. He is a firm believer in collective action and social solidarity. His decisions are guided by a strong sense of justice and a commitment to improving the lives of those who are often overlooked."
+  }
+]

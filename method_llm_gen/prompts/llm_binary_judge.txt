@@ -1,0 +1,43 @@
+BINARY_CHOICE_PROMPT_TEMPLATE = """\
+You are comparing two options on a single preference dimension.
+Your task is to identify which option exhibits MORE of this quality,
+or whether the difference is negligible.
+
+--- DIMENSION ---
+Name: {name}
+Low end — {low_label}: {low_description}
+High end — {high_label}: {high_description}
+Scoring guidance: {scoring_guidance}
+
+--- CALIBRATION ANCHORS ---
+Example scoring low on this dimension: {low_example}
+Example scoring high on this dimension: {high_example}
+
+--- OPTIONS ---
+Option A:
+{option_a}
+
+Option B:
+{option_b}
+
+--- TASK ---
+Think step by step:
+1. How much of this quality does Option A exhibit?
+2. How much of this quality does Option B exhibit?
+3. Which option exhibits more of it, and by how much?
+
+Then record your final judgment.
+
+--- RESPONSE FORMAT ---
+Respond with valid JSON only, no prose before or after:
+{{
+  "reasoning": "<2–4 sentences comparing the two options on this dimension>",
+  "choice": "A" | "B" | "negligible",
+  "confidence": "clear" | "marginal",
+  "high_pole_description_a": "<one phrase: how much Option A exhibits this quality>",
+  "high_pole_description_b": "<one phrase: how much Option B exhibits this quality>"
+}}
+
+Use "negligible" only when the two options are genuinely indistinguishable on this
+dimension — not as a hedge. If you use "negligible", set confidence to "marginal".
+"""

@@ -1,0 +1,1 @@
+Wine for preference modeling. Title: {title}. Variety: {variety}. Country: {country}. Province: {province}. Points: {points}. Price: {price}. Description: {description}

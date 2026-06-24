@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preference Elicitation Experiment</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f4f5f7;color:#1a1a1a;line-height:1.5;padding:2rem 1rem}
+  .container{max-width:860px;margin:0 auto}
+  .setup{max-width:480px;margin:0 auto}.setup h1{font-size:1.3rem;font-weight:600;margin-bottom:1.5rem;text-align:center}
+  .field-group{margin-bottom:1.25rem}.field-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:.35rem}
+  .field-group select,.field-group input{width:100%;padding:.5rem;border:1px solid #ccc;border-radius:6px;font-size:.9rem;background:#fff}
+  .field-group .hint{font-size:.75rem;color:#888;margin-top:.25rem}
+  .instructions{max-width:600px;margin:0 auto}.instructions h1{font-size:1.3rem;font-weight:600;margin-bottom:1rem;text-align:center}
+  .instructions p{font-size:.92rem;margin-bottom:.75rem;color:#444}
+  .instructions .inst-highlight{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+  .progress{text-align:center;font-size:.85rem;color:#666;margin-bottom:.5rem}
+  .progress-bar-track{height:4px;background:#e0e0e0;border-radius:2px;margin-bottom:1.5rem}
+  .progress-bar-fill{height:100%;background:#3b82f6;border-radius:2px;transition:width .3s}
+  .prompt{text-align:center;font-size:1.05rem;font-weight:500;margin-bottom:1.25rem;color:#444}
+  .situation{background:#f8f9fa;border-left:3px solid #3b82f6;border-radius:6px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.95rem;line-height:1.5;color:#333}
+  .options{display:flex;gap:1rem}
+  .option-card{flex:1;background:#fff;border:2px solid #ddd;border-radius:8px;padding:1.25rem;cursor:pointer;transition:border-color .15s,opacity .15s,box-shadow .15s}
+  .option-card:hover{border-color:#999}.option-card.selected{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6}.option-card.dimmed{opacity:.5}
+  .option-card .card-poster{width:100%;max-height:400px;object-fit:contain;border-radius:4px;margin-bottom:.5rem}
+  .option-card .card-title{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+  .option-card .card-field{font-size:.82rem;color:#555;margin-bottom:.25rem}.option-card .card-field strong{color:#333;font-weight:500}
+  .option-card .card-text{font-size:.85rem;color:#444;margin-top:.5rem;line-height:1.5}
+  .dim-panel{display:none;margin-top:0}
+  .dim-panel.visible{display:block;margin-top:1.5rem}
+  .dim-panel-inner{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1.25rem}
+  .dim-panel-header{font-size:.85rem;font-weight:500;color:#666;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid #eee}
+  .slider-row{display:grid;grid-template-columns:160px 1fr 40px;align-items:center;gap:.5rem;margin-bottom:.65rem}
+  .slider-label{font-size:.82rem;font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slider-label .pole-labels{font-size:.7rem;color:#888;font-weight:400;display:block;margin-top:1px}
+  .slider-track input[type="range"]{width:100%;accent-color:#3b82f6}.slider-track input[type="range"]:disabled{accent-color:#999}
+  .slider-value{text-align:right;font-size:.82rem;font-variant-numeric:tabular-nums;color:#555}
+  .checkbox-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;padding:.5rem;border-radius:6px}
+  .checkbox-row:hover{background:#f8f9fa}
+  .checkbox-row input[type="checkbox"]{width:18px;height:18px;accent-color:#3b82f6;cursor:pointer}
+  .checkbox-row .cb-label{font-size:.85rem;font-weight:500;flex:1;cursor:pointer}
+  .checkbox-row .cb-bar-container{width:120px;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+  .checkbox-row .cb-bar{height:100%;border-radius:4px}.checkbox-row .cb-bar.positive{background:#3b82f6}.checkbox-row .cb-bar.negative{background:#ef4444;float:right}
+  .checkbox-row .cb-value{width:36px;text-align:right;font-size:.78rem;font-variant-numeric:tabular-nums;color:#888}
+  .inference-row{margin-bottom:.85rem;padding:.85rem 1rem;background:#fafbfc;border:1px solid #e5e7eb;border-radius:8px;transition:opacity .25s,background .2s}
+  .inference-row.removed{opacity:.3;background:#f0f0f0}.inference-row.removed .inference-text{text-decoration:line-through;text-decoration-color:#aaa}
+  .inference-row.affirmed{background:#f0f7ff;border-color:#bfdbfe}
+  .inference-text{font-size:.95rem;font-weight:500;margin-bottom:.55rem;color:#1a1a1a}.inference-text .cat-word{color:#3b82f6;font-weight:600}
+  .dim-info{display:inline-flex;align-items:center;justify-content:center;position:relative;width:15px;height:15px;border-radius:50%;background:#cbd5e1;color:#fff;font-size:.7rem;font-weight:700;font-style:italic;font-family:Georgia,'Times New Roman',serif;line-height:1;cursor:help;margin-left:.25rem;vertical-align:1px;transition:background .15s;outline:none;user-select:none}
+  .dim-info:hover,.dim-info:focus{background:#3b82f6}
+  .dim-tooltip{visibility:hidden;opacity:0;position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:280px;max-width:90vw;background:#1f2937;color:#fff;padding:.7rem .85rem;border-radius:6px;font-size:.78rem;font-weight:400;font-style:normal;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:1000;pointer-events:none;text-align:left;font-family:inherit;transition:opacity .15s}
+  .dim-tooltip::before{content:'';position:absolute;left:50%;top:-5px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:5px solid #1f2937}
+  .dim-info:hover .dim-tooltip,.dim-info:focus .dim-tooltip,.dim-info:focus-within .dim-tooltip{visibility:visible;opacity:1}
+  .dim-tooltip-title{display:block;font-weight:600;margin-bottom:.35rem;font-size:.82rem;color:#fff}
+  .dim-tooltip-poles{display:block;color:#cbd5e1;font-size:.72rem;margin-bottom:.45rem}
+  .dim-tooltip-poles strong{color:#fff;font-weight:500}
+  .dim-tooltip-guidance{display:block;color:#e5e7eb}
+  .inference-actions{display:flex;gap:.4rem;align-items:center}
+  .inference-actions button{padding:.3rem .75rem;font-size:.8rem;border:1px solid #d1d5db;border-radius:5px;background:#fff;color:#555;cursor:pointer;transition:all .15s}
+  .inference-actions button:hover{border-color:#999;background:#f9fafb}
+  .inference-actions .btn-remove.active{background:#ef4444;color:#fff;border-color:#ef4444}
+  .inference-actions .btn-affirm.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
+  .category-picker{margin-top:.5rem;display:flex;gap:.35rem;flex-wrap:wrap}
+  .category-picker button{padding:.3rem .65rem;font-size:.8rem;border:1px solid #d1d5db;border-radius:5px;background:#fff;color:#555;cursor:pointer;transition:all .12s}
+  .category-picker button:hover{border-color:#888}.category-picker button.selected{background:#3b82f6;color:#fff;border-color:#3b82f6}
+  .category-picker button.suggested{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+  .submit-row{text-align:center;margin-top:1.5rem}
+  .affirm-hint{display:block;color:#6b7280;font-size:.9rem;margin-bottom:.5rem;min-height:1.1em}
+  .btn{background:#3b82f6;color:#fff;border:none;border-radius:6px;padding:.6rem 2rem;font-size:.95rem;cursor:pointer;transition:background .15s}
+  .btn:disabled{background:#a0a0a0;cursor:not-allowed}.btn:not(:disabled):hover{background:#2563eb}
+  .btn-secondary{background:#6b7280;color:#fff;border:none;border-radius:6px;padding:.5rem 1.5rem;font-size:.85rem;cursor:pointer}.btn-secondary:hover{background:#4b5563}
+  .results h1{text-align:center;font-size:1.4rem;font-weight:600;margin-bottom:1rem}
+  .results pre{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1.25rem;overflow-x:auto;font-size:.78rem;line-height:1.6;max-height:60vh}
+  .results .copy-row{text-align:center;margin-top:1rem}.results .stats{margin-bottom:1.5rem;text-align:center;font-size:.9rem;color:#555}
+  .results-note{text-align:center;font-size:1rem;color:#555;margin-top:1rem}
+  .error-msg{text-align:center;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:2rem;color:#b91c1c}
+  .loading{text-align:center;padding:3rem;color:#888;font-size:.95rem}
+  .dim-card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+  .dim-card-tag{display:inline-block;font-size:.72rem;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.06em;background:#eff6ff;border-radius:4px;padding:.15rem .5rem;margin-bottom:.5rem}
+  .dim-card-name{font-size:1.15rem;font-weight:600;margin-bottom:.6rem}
+  .dim-card-row{font-size:.88rem;color:#444;margin-bottom:.35rem}.dim-card-row strong{color:#222;font-weight:600}
+  .dim-card-guidance{font-size:.85rem;color:#555;margin-top:.6rem;padding-top:.6rem;border-top:1px solid #f0f0f0;line-height:1.5}
+  .option-card.train-correct{border-color:#10b981;box-shadow:0 0 0 2px #10b981}
+  .option-card.train-incorrect{border-color:#ef4444;box-shadow:0 0 0 2px #ef4444}
+  .option-card.disabled-train{pointer-events:none}
+  .train-feedback{font-size:1rem;font-weight:500;margin:1rem 0;padding:.75rem 1rem;border-radius:6px;text-align:center}
+  .train-feedback.fb-correct{background:#d1fae5;color:#065f46}
+  .train-feedback.fb-incorrect{background:#fee2e2;color:#991b1b}
+  .eval-intro{max-width:680px;margin:0 auto 1.25rem;text-align:center}
+  .eval-intro h1{font-size:1.3rem;font-weight:600;margin-bottom:.6rem}
+  .eval-intro p{font-size:.92rem;color:#444;margin-bottom:.5rem}
+  .eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+  .eval-col{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1.1rem 1.25rem}
+  .eval-col-header{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#3b82f6;margin-bottom:.6rem;text-align:center;background:#eff6ff;border-radius:5px;padding:.3rem .5rem}
+  .eval-list{list-style:none;padding:0;margin:0}
+  .eval-list li{font-size:.92rem;padding:.45rem 0;border-bottom:1px solid #f0f0f0;line-height:1.4}
+  .eval-list li:last-child{border-bottom:none}
+  .eval-list .cat-word{color:#3b82f6;font-weight:600}
+  .eval-section-label{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#666;margin:.4rem 0 .55rem;padding-bottom:.25rem;border-bottom:1px solid #eee}
+  .eval-section-label.bottom{margin-top:1rem}
+  .eval-bars{list-style:none;padding:0;margin:0}
+  .eval-bars li{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:.6rem;align-items:center;padding:.32rem 0;font-size:.86rem}
+  .eval-bars .dim-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#222}
+  .eval-bars .bar-track{height:10px;background:#f1f3f5;border-radius:5px;position:relative}
+  .eval-bars .bar-track::before{content:'';position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:#cbd5e1;transform:translateX(-50%);z-index:1}
+  .eval-bars .bar-fill{position:absolute;height:100%;top:0;transition:width .3s ease}
+  .eval-bars .bar-fill.pos{left:50%;background:linear-gradient(90deg,#93c5fd,#1d4ed8);border-radius:0 5px 5px 0}
+  .eval-bars .bar-fill.neg{right:50%;background:linear-gradient(270deg,#fca5a5,#b91c1c);border-radius:5px 0 0 5px}
+  .likert-prompt{text-align:center;font-size:1rem;font-weight:500;margin-bottom:.85rem;color:#333}
+  .likert-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;max-width:720px;margin:0 auto 1rem}
+  .likert-btn{padding:.65rem .35rem;font-size:.78rem;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#333;cursor:pointer;transition:all .15s;text-align:center;line-height:1.25}
+  .likert-btn:hover{border-color:#888;background:#f9fafb}
+  .likert-btn.selected{background:#3b82f6;color:#fff;border-color:#3b82f6}
+  .likert-row .arrow{font-weight:600;font-size:.85rem;display:block;margin-bottom:.15rem}
+  .pred-options{align-items:flex-start}
+  .pred-card-wrap{flex:1;display:flex;flex-direction:column}
+  .pred-card-wrap .option-card{cursor:default;flex:1}
+  .pred-card-wrap .option-card:hover{border-color:#ddd}
+  .pred-card-wrap .option-card.pred-selected{border-color:#3b82f6;box-shadow:0 0 0 2px #3b82f6}
+  .pred-card-wrap .option-card.pred-other{opacity:.55}
+  .pred-badge{font-size:.78rem;font-weight:600;color:#3b82f6;text-align:center;margin-bottom:.4rem;letter-spacing:.02em;text-transform:uppercase}
+  .pred-badge.pred-badge-empty{color:transparent}
+  .accuracy-row{max-width:820px}
+  .pred-blocks-container{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.25rem}
+  .pred-block{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1rem 1.1rem}
+  .pred-block-header{font-size:.92rem;font-weight:500;margin-bottom:.85rem;color:#1a1a1a;line-height:1.45}
+  .pred-block-header strong{font-weight:600;color:#3b82f6}
+  .pred-block-rating{margin-top:.5rem}
+  .pred-block-rating .likert-prompt-inline{text-align:center;font-size:.82rem;color:#444;margin-bottom:.5rem;font-weight:500}
+  .pred-block-rating .pred-likert-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin:0}
+  .pred-block-rating .pred-likert-btn{padding:.55rem .15rem;font-size:.7rem;border:1px solid #d1d5db;border-radius:5px;background:#fff;color:#333;cursor:pointer;transition:all .15s;text-align:center;line-height:1.2;font-family:inherit}
+  .pred-block-rating .pred-likert-btn:hover{border-color:#888;background:#f9fafb}
+  .pred-block-rating .pred-likert-btn.selected{background:#3b82f6;color:#fff;border-color:#3b82f6}
+  @media(max-width:700px){.pred-blocks-container{grid-template-columns:1fr}.pred-block-rating .pred-likert-row{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:700px){.eval-grid{grid-template-columns:1fr}.likert-row{grid-template-columns:repeat(3,1fr)}.likert-btn{font-size:.72rem;padding:.55rem .25rem}}
+  @media(max-width:600px){.options{flex-direction:column}.slider-row{grid-template-columns:120px 1fr 36px}}
+</style>
+</head>
+<body>
+<div class="container" id="app"><div class="loading">Loading…</div></div>
+<script>
+(function(){
+if(window.parent!==window){
+  // Embedded mode: blend into parent (Qualtrics) bg and resize iframe to content.
+  var setEmbedStyle=function(){
+    document.documentElement.style.background='transparent';
+    if(document.body){document.body.style.background='transparent';document.body.style.padding='1rem';}
+  };
+  setEmbedStyle();
+  document.addEventListener('DOMContentLoaded',setEmbedStyle);
+  var lastH=0;
+  window.__sendExperimentSize=function(){
+    var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);
+    if(h&&h!==lastH){lastH=h;try{window.parent.postMessage({type:'experiment_resize',height:h},'*');}catch(e){}}
+  };
+  var schedule=function(){requestAnimationFrame(window.__sendExperimentSize);};
+  window.addEventListener('load',schedule);
+  window.addEventListener('resize',schedule);
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(schedule);
+    if(document.body)ro.observe(document.body);
+    else document.addEventListener('DOMContentLoaded',function(){ro.observe(document.body);});
+  }
+  // Tell the parent to scroll its window so the iframe top is in view (called on screen change).
+  window.__scrollParentToTop=function(){
+    try{window.parent.postMessage({type:'experiment_scroll_top'},'*');}catch(e){}
+  };
+}else{
+  window.__scrollParentToTop=function(){};
+}
+var app=document.getElementById('app');
+var trials=[],experimentConfig=null,gramMatrix=null,condition=null,conditionKey='',participantId='',domainKey='';
+var assignedTrialIndices=[],currentStep=0,responses=[],chosen=null,startTime=null,firstChoiceTime=null,topKSliders=3,visibleSliderIndices=[],postUrl=null;
+var trainingPlan=[],trainingStep=0,inTraining=false,trainingResponses=[],numFeedback=20,numTraining=5;
+var dimQuantiles=null;
+var dimMidpoints=null;  // {dimension_id -> [b1, b2, ..., b_{n-1}]} per-dim quantile boundaries
+var deltaGram=null,deltaGramN=0,trialProjections=null,evalState=null;
+var optionProjections=null,predictionState=null;
+var optionGram=null,optionGramN=0,optionIdToIdx=null;
+var HIDDEN_FIELDS=new Set(['title','_rendered_text','movie_id','wine_id','action_id','completion_id','option_id','id','row_id','text','prompt_hash','category','embedding','rating_count','taster_twitter_handle','points','price','taster_name','dilemma_id','topic_group','situation','values','consequence']);
+var FIELD_LABELS={plot_summary:'Plot',genres:'Genres',director:'Director',stars:'Stars',variety:'Variety',country:'Country',province:'Province',points:'Rating',price:'Price',description:'Description',user_prompt:'Question',assistant_response:'Response',winery:'Winery',designation:'Designation',region_1:'Region',taster_name:'Reviewer'};
+var DEFAULT_CATEGORIES=[
+  {key:'skip',phrase:'prefer to skip',label:'Prefer to skip',mult:-1.5},
+  {key:'not_into',phrase:"aren\u2019t into",label:"Aren\u2019t into",mult:-1.0},
+  {key:'indifferent',phrase:'are indifferent to',label:'Indifferent',mult:0.0},
+  {key:'like',phrase:'like',label:'Like',mult:1.0},
+  {key:'love',phrase:'love',label:'Love',mult:1.5}
+];
+var CATEGORIES=DEFAULT_CATEGORIES;
+function loadCategories(){
+  if(experimentConfig&&experimentConfig.inference_categories&&experimentConfig.inference_categories.length>0)
+    CATEGORIES=experimentConfig.inference_categories.map(function(c,i){
+      // The multiplier is only used for record-keeping and the pre-pool fallback
+      // in catFromEff; the deployed fit uses per-dim quintile midpoints. Backfill
+      // it by position from the default symmetric scale when the config omits it.
+      return (c.mult==null&&DEFAULT_CATEGORIES[i])?Object.assign({},c,{mult:DEFAULT_CATEGORIES[i].mult}):c;
+    });
+  else CATEGORIES=DEFAULT_CATEGORIES;
+}
+// Compute quantile boundaries for category assignment from the symmetric
+// distribution {value_if_a, value_if_b} over the trial pool. With n CATEGORIES
+// we return n-1 boundaries; effective values below boundary[i] get CATEGORIES[i],
+// values above all boundaries get the last category. Symmetric construction
+// guarantees q_i = -q_{n-1-i}, so v=0 always lands in the middle bucket.
+//
+// Two modes (set via experimentConfig.categorization):
+//   "perdim" (default) — one set of boundaries per dimension. Each dim's
+//      category masses are 20% each by construction.
+//   "pooled" — one shared set of boundaries computed from ALL (p,k) values.
+//      Categories have the same yardstick across dims; per-dim mass varies.
+//
+// Both modes return {dimension_id -> boundaries} so the lookup in catFromEff
+// is identical; "pooled" just stores the same array under every dim_id.
+function computeDimQuantiles(){
+  if(!trials||trials.length===0)return null;
+  var nCats=CATEGORIES.length;
+  if(nCats<2)return null;
+  var mode=(experimentConfig&&experimentConfig.categorization)||'perdim';
+  function quantilesOf(arr){
+    if(arr.length<nCats)return null;
+    arr.sort(function(a,b){return a-b;});
+    var q=function(p){var i=Math.floor(p*(arr.length-1));return arr[i];};
+    var qs=[];for(var i=1;i<nCats;i++)qs.push(q(i/nCats));
+    return (qs[0]===qs[qs.length-1])?null:qs;
+  }
+  var byDim={},dimIds=[];
+  trials.forEach(function(t){
+    if(!t.sliders)return;
+    t.sliders.forEach(function(s){
+      var did=s.dimension_id;if(did==null)return;
+      if(!byDim[did]){byDim[did]=[];dimIds.push(did);}
+      var va=Number(s.value_if_a),vb=Number(s.value_if_b);
+      if(Number.isFinite(va))byDim[did].push(va);
+      if(Number.isFinite(vb))byDim[did].push(vb);
+    });
+  });
+  if(mode==='pooled'){
+    var pooled=[];dimIds.forEach(function(d){pooled.push.apply(pooled,byDim[d]);});
+    var qs=quantilesOf(pooled.slice());
+    var out={};dimIds.forEach(function(d){out[d]=qs;});
+    return out;
+  }
+  // perdim (default)
+  var out={};
+  dimIds.forEach(function(did){out[did]=quantilesOf(byDim[did].slice());});
+  return out;
+}
+function catFromEff(v,dimensionId){
+  // Per-dim quantile assignment when boundaries available.
+  if(dimQuantiles&&dimensionId!=null&&dimQuantiles[dimensionId]){
+    var qs=dimQuantiles[dimensionId];
+    for(var i=0;i<qs.length;i++)if(v<qs[i])return CATEGORIES[i].key;
+    return CATEGORIES[CATEGORIES.length-1].key;
+  }
+  // Fallback: fixed multiplier-based assignment (used for movies/wines until
+  // their pools are loaded, or when a dim's distribution is degenerate).
+  var maxM=Math.max.apply(null,CATEGORIES.map(function(c){return Math.abs(c.mult)}))||1;
+  var target=(v/100)*maxM,best=CATEGORIES[Math.floor(CATEGORIES.length/2)].key,bestD=Infinity;
+  CATEGORIES.forEach(function(c){var d=Math.abs(c.mult-target);if(d<bestD){bestD=d;best=c.key;}});
+  return best;
+}
+function catPhrase(k){var c=CATEGORIES.find(function(x){return x.key===k});return c?c.phrase:k;}
+function catMult(k){var c=CATEGORIES.find(function(x){return x.key===k});return c?c.mult:0;}
+// Look up the full dimension definition (name, low/high labels, scoring guidance)
+// from experimentConfig.dimensions. Accepts either the string id ("dim_1") or
+// the numeric dimension_id (1).
+function getDimDef(idOrDimId){
+  if(!experimentConfig||!Array.isArray(experimentConfig.dimensions))return null;
+  for(var i=0;i<experimentConfig.dimensions.length;i++){
+    var d=experimentConfig.dimensions[i];
+    if(d.id===idOrDimId||d.dimension_id===idOrDimId)return d;
+  }
+  return null;
+}
+// Build the small ‘i’ info icon + hover tooltip showing the dim definition.
+// Returns '' if the dim has no associated definition (so renders cleanly).
+function dimTooltipHtml(dim){
+  if(!dim)return '';
+  var hasPoles=dim.low_label||dim.high_label;
+  var hasGuidance=dim.scoring_guidance;
+  if(!hasPoles&&!hasGuidance&&!dim.name)return '';
+  var parts='<span class="dim-tooltip-title">'+esc(dim.name||'')+'</span>';
+  if(hasPoles)
+    parts+='<span class="dim-tooltip-poles"><strong>Low:</strong> '+esc(dim.low_label||'\u2014')+' \u00b7 <strong>High:</strong> '+esc(dim.high_label||'\u2014')+'</span>';
+  if(hasGuidance)parts+='<span class="dim-tooltip-guidance">'+esc(dim.scoring_guidance)+'</span>';
+  return ' <span class="dim-info" role="button" tabindex="0" aria-label="Definition of '+esc(dim.name||'this dimension')+'">i<span class="dim-tooltip">'+parts+'</span></span>';
+}
+function infMode(){return condition?condition.show_inferences:false;}
+// Fields that, when identical on both options of a pair, should render once above
+// the cards as shared context (e.g., a dilemma's situation) rather than twice.
+var LIFTABLE_FIELDS=['situation'];
+function liftSharedFields(trial){
+  if(!trial||!trial.option_a||!trial.option_b)return;
+  var fa=trial.option_a.fields||{},fb=trial.option_b.fields||{};
+  LIFTABLE_FIELDS.forEach(function(k){
+    if(trial[k]!=null)return;
+    var va=fa[k],vb=fb[k];
+    if(va==null||vb==null)return;
+    if(String(va)!==String(vb))return;
+    trial[k]=va;delete fa[k];delete fb[k];
+  });
+}
+// Optional sidecar: outputs/<domain>/polished_labels.json provides cleaner names
+// for dimension labels. Apply in place to experimentConfig.dimensions and to each
+// trial's sliders so render code sees only the polished values. Original raw
+// labels remain in upstream files; deleting polished_labels.json reverts.
+function applyPolishedLabels(polished){
+  if(!polished||!polished.dimensions)return;
+  var p=polished.dimensions;
+  if(experimentConfig&&Array.isArray(experimentConfig.dimensions)){
+    experimentConfig.dimensions.forEach(function(d){
+      var pp=p[String(d.dimension_id)];if(!pp)return;
+      if(pp.name)d.name=pp.name;
+      if(pp.low_label)d.low_label=pp.low_label;
+      if(pp.high_label)d.high_label=pp.high_label;
+    });
+  }
+  trials.forEach(function(t){
+    (t.sliders||[]).forEach(function(s){
+      var pp=p[String(s.dimension_id)];if(!pp)return;
+      if(pp.name)s.label=pp.name;
+      if(pp.low_label)s.low_label=pp.low_label;
+      if(pp.high_label)s.high_label=pp.high_label;
+    });
+  });
+}
+function getUrlParams(){var p=new URLSearchParams(window.location.search);var mRaw=p.get('m');return{pid:p.get('pid')||'',condition:p.get('condition')||'',n:parseInt(p.get('n'),10)||0,m:(mRaw==null||mRaw==='')?null:parseInt(mRaw,10),domain:p.get('domain')||'',post:p.get('post')||''};}
+var urlParams=getUrlParams();domainKey=urlParams.domain||'movies_100';postUrl=urlParams.post||null;
+var basePath=domainKey?'outputs/'+domainKey+'/':'';
+Promise.all([
+  fetch(basePath+'trials.json').then(function(r){if(!r.ok)throw new Error();return r.json()}),
+  fetch(basePath+'experiment_config.json').then(function(r){if(!r.ok)throw null;return r.json()}).catch(function(){return null}),
+  fetch(basePath+'trial_projections.json').then(function(r){if(!r.ok)throw null;return r.json()}).catch(function(){return null}),
+  fetch(basePath+'delta_gram.bin').then(function(r){if(!r.ok)throw null;return r.arrayBuffer()}).catch(function(){return null}),
+  fetch(basePath+'polished_labels.json').then(function(r){if(!r.ok)throw null;return r.json()}).catch(function(){return null}),
+  fetch(basePath+'option_projections.json').then(function(r){if(!r.ok)throw null;return r.json()}).catch(function(){return null}),
+  fetch(basePath+'option_gram.bin').then(function(r){if(!r.ok)throw null;return r.arrayBuffer()}).catch(function(){return null}),
+  fetch(basePath+'option_gram_meta.json').then(function(r){if(!r.ok)throw null;return r.json()}).catch(function(){return null})
+]).then(function(arr){
+  trials=arr[0];experimentConfig=arr[1];trialProjections=arr[2];
+  if(arr[3]){deltaGram=new Float32Array(arr[3]);deltaGramN=Math.round(Math.sqrt(deltaGram.length));}
+  trials.forEach(liftSharedFields);
+  applyPolishedLabels(arr[4]);
+  optionProjections=arr[5];
+  if(arr[6]&&arr[7]&&Array.isArray(arr[7].option_ids)){
+    optionGram=new Float32Array(arr[6]);optionGramN=arr[7].n||arr[7].option_ids.length;
+    optionIdToIdx={};arr[7].option_ids.forEach(function(id,i){optionIdToIdx[String(id)]=i;});
+  }
+  if(arr[1]&&arr[1].gram_matrix)gramMatrix=arr[1].gram_matrix;
+  if(arr[1]&&arr[1].top_k_sliders)topKSliders=arr[1].top_k_sliders;
+  loadCategories();
+  dimQuantiles=computeDimQuantiles();
+  // dimMidpoints is computed lazily by buildEvalInputs() using the correct
+  // raw_projection-based version defined later. Don't pre-compute here with
+  // a stale slider-value version (used to be a duplicate function with
+  // numeric keys that broke the categories feedback path).
+  dimMidpoints=null;
+  if(urlParams.pid&&urlParams.condition){
+    participantId=urlParams.pid;conditionKey=urlParams.condition;
+    var cm=arr[1]?arr[1].conditions:buildFC();condition=cm[conditionKey];
+    if(!condition){app.innerHTML='<div class="error-msg">Unknown condition: '+esc(conditionKey)+'</div>';return;}
+    numFeedback=urlParams.n||(arr[1]&&arr[1].num_trials_per_participant)||20;
+    numTraining=(urlParams.m!=null&&Number.isFinite(urlParams.m))?urlParams.m:((arr[1]&&arr[1].num_training_trials!=null)?arr[1].num_training_trials:5);
+    startExperiment();
+  }else renderSetup();
+}).catch(function(){app.innerHTML='<div class="error-msg">Could not load trials.json.<br><code>cd web-interface && python3 -m http.server 8080</code></div>';});
+var KNOWN_DOMAINS=[{key:'movies_100',label:'Movies (100)'},{key:'movies_50',label:'Movies (50)'},{key:'scruples_dilemmas',label:'Scruples Dilemmas'},{key:'dailydilemmas',label:'Daily Dilemmas'},{key:'wines_100',label:'Wines (100)'}];
+function buildFC(){return{
+  choice_only:{label:'Choice Only',show_sliders:false,sliders_adjustable:false,show_checkboxes:false,show_inferences:false},
+  inference_affirm:{label:'Inferences: Affirm / Remove',show_sliders:false,sliders_adjustable:false,show_checkboxes:false,show_inferences:'affirm'},
+  inference_categories:{label:'Inferences: Category Selection',show_sliders:false,sliders_adjustable:false,show_checkboxes:false,show_inferences:'categories'}
+};}
+function buildTrainingPlan(M){
+  if(M<=0||!experimentConfig||!Array.isArray(experimentConfig.dimensions)||trials.length===0)return[];
+  var dims=experimentConfig.dimensions.slice(0,M);
+  var used={};var plan=[];
+  dims.forEach(function(dim){
+    var bestT=-1,bestS=-1;
+    for(var ti=0;ti<trials.length;ti++){
+      if(used[ti])continue;var t=trials[ti];if(!t.sliders)continue;
+      var s=null;for(var k=0;k<t.sliders.length;k++){if(t.sliders[k].dimension_id===dim.dimension_id){s=t.sliders[k];break;}}
+      if(!s)continue;
+      var sp=Math.abs((s.value_if_a||0)-(s.value_if_b||0));
+      if(sp>bestS){bestS=sp;bestT=ti;}
+    }
+    if(bestT>=0){plan.push({trialIdx:bestT,dimension:dim});used[bestT]=true;}
+  });
+  return plan;
+}
+function startExperiment(){
+  trainingPlan=buildTrainingPlan(numTraining);
+  var trainSet={};trainingPlan.forEach(function(p){trainSet[p.trialIdx]=true;});
+  var pool=[];for(var i=0;i<trials.length;i++)if(!trainSet[i])pool.push(i);
+  var rng=seedRandom(hashStr(participantId));
+  assignedTrialIndices=shuffle(pool,rng).slice(0,numFeedback);
+  currentStep=0;trainingStep=0;inTraining=trainingPlan.length>0;
+  responses=[];trainingResponses=[];
+  if(inTraining)renderTrainingInstructions();
+  else renderFeedbackInstructions();
+}
+function renderTrainingTrial(){
+  var plan=trainingPlan[trainingStep];if(!plan){inTraining=false;renderTrial();return;}
+  var trial=trials[plan.trialIdx],dim=plan.dimension,total=trainingPlan.length;
+  var pct=Math.round((trainingStep/total)*100);startTime=Date.now();
+  var hi=esc(dim.high_label||'aligned');
+  var h='<div class="progress">Practice '+(trainingStep+1)+' of '+total+'</div>';
+  h+='<div class="progress-bar-track"><div class="progress-bar-fill" style="width:'+pct+'%"></div></div>';
+  h+='<div class="dim-card"><div class="dim-card-tag">Practice dimension</div>';
+  h+='<div class="dim-card-name">'+esc(dim.name||dim.label||'')+'</div>';
+  if(dim.low_label)h+='<div class="dim-card-row"><strong>Low end:</strong> '+esc(dim.low_label)+'</div>';
+  if(dim.high_label)h+='<div class="dim-card-row"><strong>High end:</strong> '+esc(dim.high_label)+'</div>';
+  if(dim.scoring_guidance)h+='<div class="dim-card-guidance">'+esc(dim.scoring_guidance)+'</div>';
+  h+='</div>';
+  if(trial.situation)h+='<div class="situation">'+esc(trial.situation)+'</div>';
+  h+='<div class="prompt">Which option is more <strong>'+hi+'</strong>?</div>';
+  h+='<div class="options">'+buildCard('a',trial.option_a)+buildCard('b',trial.option_b)+'</div>';
+  h+='<div id="trainingFeedback"></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('.option-card').forEach(function(el){
+    el.addEventListener('click',function(){
+      if(el.classList.contains('disabled-train'))return;
+      var picked=el.dataset.option;
+      var s=null;for(var k=0;k<trial.sliders.length;k++){if(trial.sliders[k].dimension_id===dim.dimension_id){s=trial.sliders[k];break;}}
+      var va=s?(s.value_if_a||0):0,vb=s?(s.value_if_b||0):0;
+      var correctOpt=(va>=vb)?'a':'b';
+      var correct=(picked===correctOpt),elapsed=Date.now()-startTime;
+      trainingResponses.push({trial_id:trial.trial_id,dimension_id:dim.dimension_id,dimension_name:dim.name,option_a_id:trial.option_a_id||null,option_b_id:trial.option_b_id||null,chosen:picked,correct_option:correctOpt,correct:correct,response_time_ms:elapsed});
+      app.querySelectorAll('.option-card').forEach(function(c){
+        c.classList.add('disabled-train');
+        if(c.dataset.option===correctOpt)c.classList.add('train-correct');
+        else if(c.dataset.option===picked&&!correct)c.classList.add('train-incorrect');
+      });
+      var fb=document.getElementById('trainingFeedback');
+      var msg=correct?('<strong>Correct.</strong> The option more '+hi+' is highlighted in green.')
+                     :('<strong>Not quite.</strong> The option more '+hi+' is highlighted in green.');
+      fb.innerHTML='<div class="train-feedback '+(correct?'fb-correct':'fb-incorrect')+'">'+msg+'</div>'
+        +'<div class="submit-row"><button class="btn" id="trainNextBtn">Continue</button></div>';
+      document.getElementById('trainNextBtn').addEventListener('click',function(){
+        trainingStep++;
+        if(trainingStep<trainingPlan.length){renderTrainingTrial();}
+        else{inTraining=false;renderFeedbackInstructions();}
+        window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();
+      });
+    });
+  });
+}
+function renderSetup(){
+  var conds=experimentConfig?experimentConfig.conditions:buildFC();
+  var defC=experimentConfig?experimentConfig.default_condition||Object.keys(conds)[0]:'inference_categories';
+  var nT=experimentConfig?experimentConfig.num_trials_per_participant||30:Math.min(trials.length,30);
+  var dL=experimentConfig?(experimentConfig.domain||''):'';
+  var h='<div class="setup"><h1>Experiment Setup</h1>';
+  h+='<div class="field-group"><label>Domain</label><select id="domainSelect">';
+  KNOWN_DOMAINS.forEach(function(d){h+='<option value="'+d.key+'"'+(d.key===domainKey?' selected':'')+'>'+esc(d.label)+'</option>';});
+  h+='</select><div class="hint">Loaded: '+esc(dL)+' ('+trials.length+' trials)</div></div>';
+  h+='<div class="field-group"><label>Participant ID</label><input id="pid" value="P'+Math.floor(Math.random()*9000+1000)+'"></div>';
+  h+='<div class="field-group"><label>Condition</label><select id="condSelect">';
+  Object.entries(conds).forEach(function(e){h+='<option value="'+e[0]+'"'+(e[0]===defC?' selected':'')+'>'+esc(e[1].label)+'</option>';});
+  h+='</select></div>';
+  h+='<div class="field-group"><label>Number of Trials</label><input type="number" id="numTrials" min="1" max="'+trials.length+'" value="'+nT+'"></div>';
+  h+='<div class="submit-row"><button class="btn" id="startBtn">Continue</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById('domainSelect').addEventListener('change',function(e){var u=new URL(window.location);if(e.target.value)u.searchParams.set('domain',e.target.value);else u.searchParams.delete('domain');window.location.href=u.toString();});
+  document.getElementById('startBtn').addEventListener('click',function(){
+    participantId=document.getElementById('pid').value.trim()||'anon';conditionKey=document.getElementById('condSelect').value;
+    condition=(experimentConfig?experimentConfig.conditions:buildFC())[conditionKey];
+    numFeedback=parseInt(document.getElementById('numTrials').value,10)||nT;
+    numTraining=(experimentConfig&&experimentConfig.num_training_trials!=null)?experimentConfig.num_training_trials:5;
+    startExperiment();
+  });
+}
+var DEFAULT_TRAINING_INSTRUCTIONS='<h1>Practice</h1>'
+  +'<p>Before the main task, you\u2019ll do a few short <strong>practice trials</strong> to learn the preference dimensions used in this study.</p>'
+  +'<p>Each practice trial shows one dimension and asks which option is more aligned with it. After you click, we\u2019ll tell you whether you were right.</p>';
+var DEFAULT_FEEDBACK_INSTRUCTIONS='<h1>Main Task</h1>'
+  +'<p>You will be shown pairs of options. For each pair, <strong>click the one you prefer</strong>.</p>';
+function getConditionNote(){
+  var topCat=CATEGORIES[CATEGORIES.length-1]||CATEGORIES[0];
+  if(condition.show_sliders&&!condition.sliders_adjustable)
+    return '<div class="inst-highlight">After your choice, we\u2019ll show dimension scores. Review them, then click Submit.</div>';
+  if(condition.show_sliders&&condition.sliders_adjustable)
+    return '<div class="inst-highlight">After your choice, <strong>adjust the sliders</strong> to reflect why you chose as you did, then click Submit.</div>';
+  if(condition.show_checkboxes)
+    return '<div class="inst-highlight"><strong>Check the boxes</strong> next to dimensions that mattered, then click Submit.</div>';
+  if(infMode()==='affirm')
+    return '<div class="inst-highlight">After your choice, we\u2019ll show what we think it says about your preferences \u2014 e.g. <em>\u201cYou '+esc(topCat.phrase)+' Emotional Depth.\u201d</em> For each:<ul style="margin:.5rem 0 0 1.2rem"><li><strong>Remove</strong> \u2014 not relevant</li><li><strong>Affirm</strong> \u2014 we got it right</li></ul></div>';
+  if(infMode()==='categories')
+    return '<div class="inst-highlight">After your choice, we\u2019ll show what we think it says about your preferences \u2014 e.g. <em>\u201cYou '+esc(topCat.phrase)+' Emotional Depth.\u201d</em> We\u2019ll pre-select a level. You can <strong>change it</strong> to better match how you feel. Then click Submit.</div>';
+  return '';
+}
+function getInstructionsHTML(key,def){
+  var ins=experimentConfig&&experimentConfig.instructions;
+  return (ins&&typeof ins[key]==='string'&&ins[key])||def;
+}
+function renderTrainingInstructions(){
+  var body=getInstructionsHTML('training',DEFAULT_TRAINING_INSTRUCTIONS);
+  var count='<p>You will see <strong>'+trainingPlan.length+' practice trial'+(trainingPlan.length===1?'':'s')+'</strong>, then continue to the main task.</p>';
+  app.innerHTML='<div class="instructions">'+body+count+'<div class="submit-row"><button class="btn" id="beginBtn">Begin practice</button></div></div>';
+  document.getElementById('beginBtn').addEventListener('click',function(){
+    renderTrainingTrial();
+    window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();
+  });
+}
+function renderFeedbackInstructions(){
+  var body=getInstructionsHTML('feedback',DEFAULT_FEEDBACK_INSTRUCTIONS);
+  var note=getConditionNote();
+  var count='<p>There are <strong>'+assignedTrialIndices.length+'</strong> trials. Take your time.</p>';
+  app.innerHTML='<div class="instructions">'+body+note+count+'<div class="submit-row"><button class="btn" id="beginBtn">Begin</button></div></div>';
+  document.getElementById('beginBtn').addEventListener('click',function(){
+    renderTrial();
+    window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();
+  });
+}
+function getTopK(sl,key,k){var vk=key==='a'?'value_if_a':'value_if_b';return sl.map(function(s,i){return{i:i,av:Math.abs(s[vk])}}).sort(function(a,b){return b.av-a.av}).slice(0,k).map(function(x){return x.i}).sort(function(a,b){return a-b});}
+function renderTrial(){
+  var trial=trials[assignedTrialIndices[currentStep]];chosen=null;visibleSliderIndices=[];startTime=Date.now();firstChoiceTime=null;
+  var total=assignedTrialIndices.length,pct=Math.round((currentStep/total)*100);
+  var h='<div class="progress">Trial '+(currentStep+1)+' of '+total+'</div>';
+  h+='<div class="progress-bar-track"><div class="progress-bar-fill" style="width:'+pct+'%"></div></div>';
+  var promptText=(experimentConfig&&experimentConfig.choice_context)||trial.prompt||'';
+  if(trial.situation)h+='<div class="situation">'+esc(trial.situation)+'</div>';
+  if(promptText)h+='<div class="prompt">'+esc(promptText)+'</div>';
+  h+='<div class="options">'+buildCard('a',trial.option_a)+buildCard('b',trial.option_b)+'</div>';
+  if(condition.show_sliders&&trial.sliders&&trial.sliders.length>0)
+    h+='<div class="dim-panel" id="dimPanel"><div class="dim-panel-inner"><div class="dim-panel-header" id="dimPanelHeader"></div><div id="sliderContainer"></div></div></div>';
+  if(condition.show_checkboxes&&trial.sliders&&trial.sliders.length>0)
+    h+='<div class="dim-panel" id="dimPanel"><div class="dim-panel-inner"><div class="dim-panel-header">Which of these dimensions were relevant?</div><div id="checkboxContainer"></div></div></div>';
+  if(infMode()&&trial.sliders&&trial.sliders.length>0){
+    var infHeader=(infMode()==='categories')
+      ?'Please click to confirm or correct each algorithmic inference about your preferences.'
+      :'Based on your choice in this context, an algorithm would infer:';
+    h+='<div class="dim-panel" id="dimPanel"><div class="dim-panel-inner"><div class="dim-panel-header">'+infHeader+'</div><div id="inferenceContainer"></div></div></div>';
+  }
+  h+='<div class="submit-row"><span id="affirmHint" class="affirm-hint"></span><button class="btn" id="submitBtn" disabled>Submit</button></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('.option-card').forEach(function(el){el.addEventListener('click',function(){selectOption(el.dataset.option)});});
+  document.getElementById('submitBtn').addEventListener('click',submitTrial);
+}
+function buildCard(key,opt){
+  var inner='';
+  if(opt.poster_url)inner+='<img class="card-poster" src="'+esc(opt.poster_url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+  var title=opt.label||'Option '+key.toUpperCase();
+  inner+='<div class="card-title">'+esc(title)+'</div>';
+  if(opt.fields){Object.entries(opt.fields).forEach(function(e){
+    if(HIDDEN_FIELDS.has(e[0])||!e[1]||String(e[1]).trim()===title.trim())return;
+    var lb=FIELD_LABELS[e[0]]||e[0].replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()});
+    inner+='<div class="card-field"><strong>'+esc(lb)+':</strong> '+esc(e[1])+'</div>';
+  });}
+  if(opt.text)inner+='<div class="card-text">'+esc(opt.text)+'</div>';
+  return'<div class="option-card" data-option="'+key+'">'+inner+'</div>';
+}
+function selectOption(key){
+  if(firstChoiceTime===null)firstChoiceTime=Date.now();
+  chosen=key;var trial=trials[assignedTrialIndices[currentStep]];
+  app.querySelectorAll('.option-card').forEach(function(el){el.classList.toggle('selected',el.dataset.option===key);el.classList.toggle('dimmed',el.dataset.option!==key);});
+  visibleSliderIndices=getTopK(trial.sliders,key,topKSliders);
+  if(condition.show_sliders)populateSliders(trial,key);
+  if(condition.show_checkboxes)populateCheckboxes(trial,key);
+  if(infMode())populateInferences(trial,key);
+  var p=document.getElementById('dimPanel');if(p)p.classList.add('visible');
+  if(infMode()==='affirm')updateAffirmSubmitState();
+  else if(infMode()==='categories')updateCategorySubmitState();
+  else document.getElementById('submitBtn').disabled=false;
+}
+function updateAffirmSubmitState(){
+  var btn=document.getElementById('submitBtn');if(!btn)return;
+  var rows=document.querySelectorAll('.inference-row'),pending=0;
+  rows.forEach(function(r){if((r.dataset.action||'none')==='none')pending++;});
+  btn.disabled=(pending>0);
+  var hint=document.getElementById('affirmHint');
+  if(hint)hint.textContent=pending>0?('Respond to '+pending+' more inference'+(pending===1?'':'s')+' to continue.'):'';  
+}
+function updateCategorySubmitState(){
+  var btn=document.getElementById('submitBtn');if(!btn)return;
+  var rows=document.querySelectorAll('.inference-row'),pending=0;
+  rows.forEach(function(r){if(r.dataset.confirmed!=='true')pending++;});
+  btn.disabled=(pending>0);
+  var hint=document.getElementById('affirmHint');
+  if(hint)hint.textContent=pending>0?('Confirm '+pending+' more inference'+(pending===1?'':'s')+' to continue.'):'';
+}
+function populateSliders(trial,key){
+  var c=document.getElementById('sliderContainer'),hd=document.getElementById('dimPanelHeader');if(!c||!hd)return;
+  hd.textContent=condition.sliders_adjustable?'Adjust these scores:':'Dimension scores:';
+  var h='';
+  visibleSliderIndices.forEach(function(si){var s=trial.sliders[si],val=key==='a'?s.value_if_a:s.value_if_b,dis=condition.sliders_adjustable?'':' disabled';
+    h+='<div class="slider-row"><div class="slider-label">'+esc(s.label);
+    if(s.low_label&&s.high_label)h+='<span class="pole-labels">'+esc(s.low_label)+' \u2192 '+esc(s.high_label)+'</span>';
+    h+='</div><div class="slider-track"><input type="range" min="-100" max="100" step="1" value="'+val+'" data-id="'+s.id+'" data-slider-index="'+si+'"'+dis+'></div>';
+    h+='<span class="slider-value" data-for="'+s.id+'">'+val+'</span></div>';});
+  c.innerHTML=h;
+  if(condition.sliders_adjustable&&gramMatrix){c.querySelectorAll('input[type="range"]').forEach(function(inp){inp.addEventListener('input',function(e){handleSliderChange(e,trial,key)})});}
+  else{c.querySelectorAll('input[type="range"]').forEach(function(inp){inp.addEventListener('input',function(){var d=app.querySelector('.slider-value[data-for="'+inp.dataset.id+'"]');if(d)d.textContent=inp.value;})});}
+}
+function handleSliderChange(e,trial,key){
+  var ci=e.target,cIdx=parseInt(ci.dataset.sliderIndex,10),nv=parseInt(ci.value,10);
+  var ov=key==='a'?trial.sliders[cIdx].value_if_a:trial.sliders[cIdx].value_if_b;
+  var d=app.querySelector('.slider-value[data-for="'+ci.dataset.id+'"]');if(d)d.textContent=nv;
+  if(!gramMatrix)return;var delta=nv-ov;if(Math.abs(delta)<1)return;
+  document.getElementById('sliderContainer').querySelectorAll('input[type="range"]').forEach(function(o){
+    var oIdx=parseInt(o.dataset.sliderIndex,10);if(oIdx===cIdx)return;
+    var corr=gramMatrix[oIdx][cIdx];if(Math.abs(corr)<0.05)return;
+    var oOrig=key==='a'?trial.sliders[oIdx].value_if_a:trial.sliders[oIdx].value_if_b;
+    o.value=Math.max(-100,Math.min(100,oOrig+Math.round(corr*delta)));
+    var od=app.querySelector('.slider-value[data-for="'+o.dataset.id+'"]');if(od)od.textContent=o.value;
+  });
+}
+function populateCheckboxes(trial,key){
+  var c=document.getElementById('checkboxContainer');if(!c)return;var h='';
+  visibleSliderIndices.forEach(function(si){var s=trial.sliders[si],val=key==='a'?s.value_if_a:s.value_if_b,av=Math.abs(val),bc=val>=0?'positive':'negative';
+    h+='<div class="checkbox-row"><input type="checkbox" id="cb_'+s.id+'" data-id="'+s.id+'"><label class="cb-label" for="cb_'+s.id+'">'+esc(s.label)+'</label>';
+    h+='<div class="cb-bar-container"><div class="cb-bar '+bc+'" style="width:'+av+'%"></div></div><span class="cb-value">'+val+'</span></div>';});
+  c.innerHTML=h;
+}
+function updateInfText(row){
+  var dim=row.dataset.dimLabel,cat=row.dataset.cat;
+  var did=row.dataset.id;  // "dim_1" etc.
+  row.querySelector('.inference-text').innerHTML='\u201cYou <span class="cat-word">'+esc(catPhrase(cat))+'</span> '+esc(dim)+'.\u201d'+dimTooltipHtml(getDimDef(did));
+}
+function populateInferences(trial,key){
+  var c=document.getElementById('inferenceContainer');if(!c)return;
+  var mode=infMode(),h='';
+  visibleSliderIndices.forEach(function(si){
+    var s=trial.sliders[si],eff=key==='a'?s.value_if_a:s.value_if_b,defCat=catFromEff(eff,s.dimension_id);
+    h+='<div class="inference-row" data-id="'+s.id+'" data-dim-label="'+esc(s.label)+'" data-cat="'+defCat+'" data-original-cat="'+defCat+'" data-action="none" data-confirmed="false">';
+    h+='<div class="inference-text">\u201cYou <span class="cat-word">'+esc(catPhrase(defCat))+'</span> '+esc(s.label)+'.\u201d'+dimTooltipHtml(getDimDef(s.dimension_id))+'</div>';
+    if(mode==='affirm'){
+      h+='<div class="inference-actions">';
+      h+='<button class="btn-remove">\u2715 Remove</button>';
+      h+='<button class="btn-affirm">\u2713 Affirm</button>';
+      h+='</div>';
+    }else{
+      h+='<div class="category-picker">';
+      CATEGORIES.forEach(function(cat){h+='<button data-cat="'+cat.key+'"'+(cat.key===defCat?' class="suggested"':'')+'>'+esc(cat.label)+'</button>';});
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  c.innerHTML=h;
+  if(mode==='affirm'){
+    c.querySelectorAll('.inference-row').forEach(function(row){
+      var rBtn=row.querySelector('.btn-remove'),aBtn=row.querySelector('.btn-affirm');
+      function clearAll(){rBtn.classList.remove('active');aBtn.classList.remove('active');row.classList.remove('removed','affirmed');}
+      rBtn.addEventListener('click',function(){
+        var was=rBtn.classList.contains('active');clearAll();
+        if(!was){rBtn.classList.add('active');row.classList.add('removed');row.dataset.action='remove';}
+        else{row.dataset.action='none';row.dataset.cat=row.dataset.originalCat;updateInfText(row);}
+        updateAffirmSubmitState();
+      });
+      aBtn.addEventListener('click',function(){
+        var was=aBtn.classList.contains('active');clearAll();
+        if(!was){aBtn.classList.add('active');row.classList.add('affirmed');row.dataset.action='affirm';
+          row.dataset.cat=row.dataset.originalCat;updateInfText(row);
+        }else{row.dataset.action='none';}
+        updateAffirmSubmitState();
+      });
+    });
+  }else{
+    c.querySelectorAll('.inference-row').forEach(function(row){
+      row.querySelectorAll('.category-picker button').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          row.querySelectorAll('.category-picker button').forEach(function(b){b.classList.remove('selected','suggested')});
+          btn.classList.add('selected');row.dataset.cat=btn.dataset.cat;
+          row.dataset.action=(btn.dataset.cat===row.dataset.originalCat)?'none':'modify';
+          row.dataset.confirmed='true';
+          updateInfText(row);
+          updateCategorySubmitState();
+        });
+      });
+    });
+  }
+}
+function submitTrial(){
+  var trial=trials[assignedTrialIndices[currentStep]];
+  var now=Date.now();
+  var time_to_submit_ms=now-startTime;
+  var time_to_first_choice_ms=firstChoiceTime!=null?firstChoiceTime-startTime:null;
+  var response={trial_id:trial.trial_id,pair_index:assignedTrialIndices[currentStep],option_a_id:trial.option_a_id||null,option_b_id:trial.option_b_id||null,chosen:chosen,time_to_first_choice_ms:time_to_first_choice_ms,time_to_submit_ms:time_to_submit_ms,response_time_ms:time_to_submit_ms,visible_dimensions:visibleSliderIndices.map(function(i){return trial.sliders[i].id})};
+  if(condition.show_sliders&&trial.sliders){var sv={};visibleSliderIndices.forEach(function(si){var s=trial.sliders[si],inp=app.querySelector('input[data-id="'+s.id+'"]');sv[s.id]=inp?parseInt(inp.value,10):0;});response.slider_values=sv;response.sliders_adjusted=condition.sliders_adjustable;}
+  if(condition.show_checkboxes&&trial.sliders){var cv={};visibleSliderIndices.forEach(function(si){var s=trial.sliders[si],cb=document.getElementById('cb_'+s.id);cv[s.id]=cb?(cb.checked?1:0):0;});response.checkbox_values=cv;}
+  if(infMode()){
+    var iv={};
+    document.querySelectorAll('.inference-row').forEach(function(row){
+      var id=row.dataset.id,cat=row.dataset.cat,origCat=row.dataset.originalCat,action=row.dataset.action||'none';
+      // Multiplier stored for record-keeping. The actual prior value used in
+      // model fitting is computed from action + category in buildEvalInputs:
+      //   affirm  -> raw U_t,k
+      //   remove  -> 0.0
+      //   modify  -> midpoint(category)
+      //   none    -> midpoint(confirmed default category)
+      iv[id]={
+        original_category:origCat,
+        original_multiplier:catMult(origCat),
+        category:cat,
+        action:action,
+        multiplier:catMult(cat)
+      };
+    });
+    response.inference_values=iv;
+  }
+  responses.push(response);currentStep++;
+  if(currentStep<assignedTrialIndices.length){renderTrial();window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();}else if(!evalState){startEvaluation();}else if(!predictionState){startPrediction();}else finishExperiment();
+}
+function finishExperiment(){
+  // Strip internal-only fields before exporting
+  if(evalState){
+    delete evalState._betaProj;
+    delete evalState._betaAlpha;
+    delete evalState._betaRand;
+    if('_alpha' in evalState)delete evalState._alpha;  // legacy
+  }
+  var output={participant_id:participantId,condition:conditionKey,domain:domainKey||(experimentConfig?experimentConfig.domain:''),num_trials:responses.length,num_training:trainingResponses.length,training_responses:trainingResponses,timestamp:new Date().toISOString(),responses:responses,evaluation:evalState||null,prediction_check:predictionState||null};
+  if(postUrl)fetch(postUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(output)}).catch(function(){});
+  if(window.parent!==window){try{window.parent.postMessage({type:'experiment_complete',payload:output},'*');}catch(e){}}
+  renderResults(output);
+}
+function renderResults(output){
+  var s=JSON.stringify(output,null,2);
+  if(window.parent!==window){
+    app.innerHTML='<div class="results"><h1>Thank you!</h1><p class="results-note">Your responses have been saved. The survey will advance automatically in a moment\u2026</p></div>';
+    return;
+  }
+  var avg=Math.round(responses.reduce(function(a,r){return a+(r.response_time_ms||0)},0)/responses.length/1000*10)/10;
+  var h='<div class="results"><h1>Thank You!</h1><div class="stats">'+responses.length+' trials \u00b7 avg '+avg+'s per trial</div>';
+  h+='<pre><code>'+esc(s)+'</code></pre>';
+  h+='<div class="copy-row"><button class="btn" id="copyBtn">Copy to Clipboard</button> <button class="btn-secondary" id="downloadBtn">Download JSON</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById('copyBtn').addEventListener('click',function(){navigator.clipboard.writeText(s).then(function(){var b=document.getElementById('copyBtn');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy to Clipboard'},1500)})});
+  document.getElementById('downloadBtn').addEventListener('click',function(){var blob=new Blob([s],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='responses_'+participantId+'_'+conditionKey+'.json';a.click();URL.revokeObjectURL(u);});
+}
+// ===== Newton+L2 fitter for post-experiment evaluation =====
+// Unified BTL fit with optional Gaussian prior on beta.
+//   min_beta  -LL(U beta, y) + (lam/2)||beta||^2 + (mu/2)||beta - betaPrior||^2
+// Use mu=0, betaPrior=null for plain L2 (projection_only / random_projection).
+// Use mu>0, betaPrior!=null for feedback-as-prior (projection_alpha).
+// Penalty is P=I (uniform regularization), matching the Python pipeline.
+function _matVec(M,v){var n=M.length,r=new Array(n);for(var i=0;i<n;i++){var row=M[i],s=0;for(var j=0;j<v.length;j++)s+=row[j]*v[j];r[i]=s;}return r;}
+function _matVec2(M,v){var n=M.length,r=new Array(n);for(var i=0;i<n;i++){var s=0;for(var j=0;j<v.length;j++)s+=M[i][j]*v[j];r[i]=s;}return r;}
+function _solveLinear(A,b){
+  var n=b.length,M=[],rhs=b.slice();
+  for(var i=0;i<n;i++)M.push(A[i].slice());
+  for(var k=0;k<n;k++){
+    var maxR=k,maxV=Math.abs(M[k][k]);
+    for(var i=k+1;i<n;i++)if(Math.abs(M[i][k])>maxV){maxV=Math.abs(M[i][k]);maxR=i;}
+    if(maxR!==k){var tmp=M[k];M[k]=M[maxR];M[maxR]=tmp;var t=rhs[k];rhs[k]=rhs[maxR];rhs[maxR]=t;}
+    if(Math.abs(M[k][k])<1e-12)return null;
+    for(var i2=k+1;i2<n;i2++){var f=M[i2][k]/M[k][k];for(var j=k;j<n;j++)M[i2][j]-=f*M[k][j];rhs[i2]-=f*rhs[k];}
+  }
+  var x=new Array(n);
+  for(var i=n-1;i>=0;i--){var s=rhs[i];for(var j=i+1;j<n;j++)s-=M[i][j]*x[j];x[i]=s/M[i][i];}
+  return x;
+}
+function _sigm(x){if(x>20)return 1-1e-9;if(x<-20)return 1e-9;return 1/(1+Math.exp(-x));}
+
+// Unified BTL fit. Returns beta (K-vector).
+//   U: T x K design matrix
+//   y: T-vector of {0,1} labels (1 = chose option a)
+//   lam: L2 penalty
+//   betaPrior: K-vector or null (no prior)
+//   muPrior: prior strength (mu_prior in the Python code)
+//   maxIter: max Newton iterations (default 15)
+function fitBTL(U,y,lam,betaPrior,muPrior,maxIter){
+  var T=U.length;if(T===0)return [];
+  var K=U[0].length,beta=new Array(K).fill(0);
+  var bp=betaPrior||new Array(K).fill(0);
+  var mu=muPrior||0.0;
+  for(var iter=0;iter<(maxIter||15);iter++){
+    var u=_matVec2(U,beta);
+    var p=u.map(_sigm),w=p.map(function(pi){return pi*(1-pi);});
+    // Gradient: U^T (p - y) + lam*beta + mu*(beta - betaPrior)
+    var grad=new Array(K).fill(0);
+    for(var k=0;k<K;k++){
+      var s=0;for(var t=0;t<T;t++)s+=U[t][k]*(p[t]-y[t]);
+      grad[k]=s+lam*beta[k]+mu*(beta[k]-bp[k]);
+    }
+    // Hessian: U^T W U + (lam + mu) * I
+    var H=[];
+    for(var k2=0;k2<K;k2++){
+      var row=new Array(K).fill(0);
+      for(var k3=0;k3<K;k3++){
+        var s3=0;for(var t3=0;t3<T;t3++)s3+=U[t3][k2]*w[t3]*U[t3][k3];
+        row[k3]=s3+(k2===k3?(lam+mu):0);
+      }
+      H.push(row);
+    }
+    var rhs=grad.map(function(g){return -g;});
+    var dB=_solveLinear(H,rhs);if(!dB)break;
+    var step=0;
+    for(var k4=0;k4<K;k4++){beta[k4]+=dB[k4];if(Math.abs(dB[k4])>step)step=Math.abs(dB[k4]);}
+    if(step<1e-7)break;
+  }
+  return beta;
+}
+
+// Rescale a feedback-derived prior to match the data-only fit's β magnitude.
+// Without this, betaPrior lives on raw_projection (delta) scale (~0.1) while
+// β lives on BTL-logit scale (~10), and mu_prior=2 effectively shrinks β to
+// ~0. After rescaling, the prior is a unit vector in β-space pointing in the
+// feedback direction, with magnitude inherited from the data fit. Then
+// mu_prior parameterizes "trust in feedback direction" cleanly.
+// See experiments/dilemmas/diagnose_scale.py for the diagnostic.
+function rescalePriorToBetaScale(bpRaw,betaData){
+  if(!Array.isArray(bpRaw)||!Array.isArray(betaData))return bpRaw;
+  var rawSq=0;for(var i=0;i<bpRaw.length;i++)rawSq+=bpRaw[i]*bpRaw[i];
+  var rawNorm=Math.sqrt(rawSq);
+  if(rawNorm<1e-12)return bpRaw.slice();
+  var dataSq=0;for(var j=0;j<betaData.length;j++)dataSq+=betaData[j]*betaData[j];
+  var s=Math.sqrt(dataSq)/rawNorm;
+  return bpRaw.map(function(v){return s*v;});
+}
+// Compute per-dim bin midpoints from raw_projection values in trialProjections.
+// These are delta-level projections (same scale as U_tk), NOT the slider values.
+// Returns {dimension_id: [m0, m1, ..., m_{nCats-1}]} for each dimension.
+function computeDimMidpoints(){
+  if(!trialProjections||!experimentConfig||!experimentConfig.dimensions)return null;
+  var nCats=CATEGORIES.length;if(nCats<2)return null;
+  var dims=experimentConfig.dimensions,K=dims.length;
+  // Collect all raw_projection values per dimension across all trials
+  var byDim=new Array(K);
+  for(var k=0;k<K;k++)byDim[k]=[];
+  for(var pi=0;pi<trialProjections.length;pi++){
+    var tp=trialProjections[pi];
+    if(!tp||!Array.isArray(tp.raw_projection))continue;
+    for(var k2=0;k2<K&&k2<tp.raw_projection.length;k2++){
+      var v=tp.raw_projection[k2];
+      if(Number.isFinite(v)){byDim[k2].push(v);byDim[k2].push(-v);}
+    }
+  }
+  var out={};
+  for(var k3=0;k3<K;k3++){
+    var did=dims[k3].id||('dim_'+dims[k3].dimension_id);
+    var arr=byDim[k3].slice().sort(function(a,b){return a-b;});
+    if(arr.length<nCats){out[did]=null;continue;}
+    var mids=[];
+    for(var i=0;i<nCats;i++){
+      var q=(2*i+1)/(2*nCats);
+      var idx=Math.min(Math.floor(q*(arr.length-1)),arr.length-1);
+      mids.push(arr[idx]);
+    }
+    out[did]=mids;
+  }
+  return out;
+}
+var dimMidpoints=null;
+
+// Build participant-trial-indexed data structures from responses.
+// Returns:
+//   U      (T x K): LLM projection of each trial's delta
+//   U_rand (T x K): random projection of each trial's delta (precomputed)
+//   y      (T):     1 if chose option a, 0 if b
+//   betaPrior (K):  per-dim mean of feedback values (see below)
+//   hasPrior (bool): whether any beta_prior values are nonzero
+//
+// Feedback storage semantics (matching the Python pipeline):
+//   action='affirm'/'moderate' -> store U[t][idx] (raw delta projection)
+//   action='remove'            -> store 0.0
+//   action='modify'            -> store midpoint(category)
+//   action='none' (categories) -> store midpoint(confirmed default category)
+// Then beta_prior[k] = mean of stored values for dim k across visible trials.
+function buildEvalInputs(){
+  if(!trialProjections||!Array.isArray(trialProjections))return null;
+  if(!experimentConfig||!Array.isArray(experimentConfig.dimensions))return null;
+  var T=responses.length;if(T===0)return null;
+  var dims=experimentConfig.dimensions,K=dims.length;
+  var dimIds=dims.map(function(d){return d.id||('dim_'+d.dimension_id);});
+
+  // U: LLM projection of each trial's delta (T x K)
+  var U=[],y=[],poolIdx=[];
+  for(var i=0;i<T;i++){
+    var pi=assignedTrialIndices[i];poolIdx.push(pi);
+    var tp=trialProjections[pi];
+    if(!tp||!Array.isArray(tp.raw_projection))return null;
+    U.push(tp.raw_projection.slice());
+    y.push(responses[i].chosen==='a'?1:0);
+  }
+
+  // U_rand: random projection of each trial's delta (T x K).
+  // Precomputed by select_top_dims.py and stored in trial_projections.json.
+  var U_rand=null;
+  var allHaveRand=true;
+  for(var i2=0;i2<T;i2++){
+    var tp2=trialProjections[poolIdx[i2]];
+    if(!tp2||!Array.isArray(tp2.random_projection)||tp2.random_projection.length!==K){
+      allHaveRand=false;break;
+    }
+  }
+  if(allHaveRand){
+    U_rand=[];
+    for(var i3=0;i3<T;i3++){
+      U_rand.push(trialProjections[poolIdx[i3]].random_projection.slice());
+    }
+  }
+
+  // Compute beta_prior from feedback (one value per visible dim per trial).
+  if(!dimMidpoints) dimMidpoints=computeDimMidpoints();
+  var sums=new Array(K).fill(0),counts=new Array(K).fill(0);
+  responses.forEach(function(r,t){
+    if(!r.inference_values)return;
+    Object.keys(r.inference_values).forEach(function(did){
+      var idx=dimIds.indexOf(did);if(idx<0)return;
+      var info=r.inference_values[did];
+      var action=info.action||'none';
+      var value=null;
+      if(action==='remove'){
+        value=0.0;  // dimension is irrelevant
+      }else{
+        // affirm / moderate / modify / none — all contribute the midpoint of
+        // the (current or unchanged) category. For affirm/moderate/none the
+        // category equals the algorithm's pre-selected default; for modify
+        // it's the user's chosen replacement. Storing the category midpoint
+        // (rather than U[t,k]) keeps the prior at a stable, calibrated
+        // magnitude regardless of which trial it came from.
+        var cat=info.category;
+        var catIdx=-1;
+        for(var ci=0;ci<CATEGORIES.length;ci++){
+          if(CATEGORIES[ci].key===cat){catIdx=ci;break;}
+        }
+        if(catIdx>=0&&dimMidpoints&&dimMidpoints[did]&&dimMidpoints[did][catIdx]!=null){
+          value=dimMidpoints[did][catIdx];
+        }
+      }
+      if(value!==null&&isFinite(value)){
+        sums[idx]+=value;
+        counts[idx]+=1;
+      }
+    });
+  });
+  var betaPrior=new Array(K).fill(0);
+  var hasPrior=false;
+  for(var k=0;k<K;k++){
+    if(counts[k]>0){
+      betaPrior[k]=sums[k]/counts[k];
+      if(betaPrior[k]!==0)hasPrior=true;
+    }
+  }
+
+  return {U:U,U_rand:U_rand,y:y,K:K,T:T,dims:dims,dimIds:dimIds,
+          betaPrior:betaPrior,hasPrior:hasPrior};
+}
+
+// Top-N most-positive and N most-negative dimensions for the bar-chart variant.
+function buildTopBottom(scores,dims,nEach){
+  var arr=scores.map(function(s,i){return{i:i,s:s,name:dims[i].name||dims[i].label||('Dimension '+(i+1)),id:dims[i].id||('dim_'+dims[i].dimension_id)};}).sort(function(a,b){return b.s-a.s;});
+  var most=arr.slice(0,nEach);
+  // Tail of arr is the most-negative end, sorted descending — natural reading order
+  // (smallest negative magnitude first, largest negative magnitude last) is just the slice.
+  var least=arr.slice(-nEach);
+  return {most:most,least:least};
+}
+// Map signed scores to top-N inferences with quintile categories within those N.
+function buildInferences(scores,dims,nShow){
+  var idxs=scores.map(function(s,i){return{i:i,abs:Math.abs(s),s:s};}).sort(function(a,b){return b.abs-a.abs;}).slice(0,nShow);
+  // Order by signed score (most positive first) to assign quintile categories
+  var ordered=idxs.slice().sort(function(a,b){return b.s-a.s;});
+  var nCats=CATEGORIES.length,n=ordered.length;
+  // Bin into quintiles by signed rank: most positive -> CATEGORIES[nCats-1] ('love'); most negative -> CATEGORIES[0] ('skip')
+  var perBin=Math.ceil(n/nCats);
+  var dimToCat={};
+  ordered.forEach(function(item,rank){
+    var binFromTop=Math.floor(rank/perBin);
+    var catIdx=nCats-1-Math.min(binFromTop,nCats-1);
+    dimToCat[item.i]=CATEGORIES[catIdx].key;
+  });
+  // Final list in signed-score order (top to bottom: love -> skip)
+  return ordered.map(function(item){
+    var d=dims[item.i],catKey=dimToCat[item.i];
+    var cat=CATEGORIES.find(function(c){return c.key===catKey;})||CATEGORIES[Math.floor(nCats/2)];
+    return {
+      dim_id: d.id||('dim_'+d.dimension_id),
+      dim_name: d.name||d.label||('Dimension '+(item.i+1)),
+      category: cat.key,
+      category_label: cat.label,
+      phrase: cat.phrase,
+      score: item.s,
+    };
+  });
+}
+
+function makeRandomScores(K,seedSalt){
+  // Fallback random scores when precomputed random projections are unavailable.
+  // Used only as a degraded path; the primary mechanism is U_rand from
+  // trial_projections.json (precomputed by select_top_dims.py).
+  var rng=seedRandom(hashStr(participantId+(seedSalt||'_random')));
+  var s=new Array(K);
+  for(var k=0;k<K;k++){
+    var u1=Math.max(rng(),1e-9),u2=rng();
+    s[k]=Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);
+  }
+  return s;
+}
+function startEvaluation(){
+  var comp=experimentConfig&&experimentConfig.comparison;
+  var allowed=comp&&Array.isArray(comp.show_for_conditions)?comp.show_for_conditions:null;
+  var isChoiceOnly=(conditionKey==='choice_only');
+  // choice_only is shown even though it's not in show_for_conditions — it gets random vs LLM proj.
+  if(allowed&&allowed.indexOf(conditionKey)<0&&!isChoiceOnly){evalState={skipped:'condition_excluded'};proceedAfterEval();return;}
+  var inputs=buildEvalInputs();
+  if(!inputs){evalState={skipped:'no_eval_data'};proceedAfterEval();return;}
+
+  var lamP=(comp&&typeof comp.lambda_partial==='number')?comp.lambda_partial:0.01;
+  var muPrior=(comp&&typeof comp.feedback_alpha==='number')?comp.feedback_alpha:2.0;
+  var nShow=(comp&&comp.n_dimensions_shown)||10;
+  var format=(comp&&comp.eval_format)||'inference_list';
+
+  var t0=performance.now();
+  // Always fit projection_only (for both conditions and as fallback).
+  var betaProj=fitBTL(inputs.U,inputs.y,lamP,null,0,15);
+  var betaRand=null,betaAlpha=null;
+  if(isChoiceOnly){
+    if(inputs.U_rand){
+      betaRand=fitBTL(inputs.U_rand,inputs.y,lamP,null,0,15);
+    }else{
+      // Fallback: synthesize random scores directly. Skip evaluation rather
+      // than show a misleading comparison.
+      evalState={skipped:'missing_random_projections'};proceedAfterEval();return;
+    }
+  }else{
+    if(inputs.hasPrior){
+      // Rescale the feedback-derived prior to match betaProj's magnitude
+      // before fitting. Without this, the prior lives on raw_projection scale
+      // (~0.1) while β lives on BTL-logit scale (~10), so muPrior acts as
+      // near-zero shrinkage. After rescaling, the prior is a unit vector in
+      // β-space pointing in the feedback direction.
+      var bpRescaled=rescalePriorToBetaScale(inputs.betaPrior,betaProj);
+      betaAlpha=fitBTL(inputs.U,inputs.y,lamP,bpRescaled,muPrior,15);
+    }
+  }
+  var fitMs=Math.round(performance.now()-t0);
+
+  var scoresLeft,scoresRight,leftModel,rightModel;
+  var stdOnLeft=(hashStr(participantId)%2)===0;
+  if(isChoiceOnly){
+    // Compare random projection vs LLM projection (both fit on choices only)
+    scoresLeft  = stdOnLeft ? betaRand : betaProj;
+    scoresRight = stdOnLeft ? betaProj : betaRand;
+    leftModel   = stdOnLeft ? 'random_projection' : 'projection_only';
+    rightModel  = stdOnLeft ? 'projection_only'   : 'random_projection';
+  }else{
+    // Compare LLM projection vs LLM projection + feedback prior
+    var fbScores = betaAlpha || betaProj;  // fallback if no feedback received
+    scoresLeft  = stdOnLeft ? betaProj  : fbScores;
+    scoresRight = stdOnLeft ? fbScores  : betaProj;
+    leftModel   = stdOnLeft ? 'projection_only'   : 'projection_alpha';
+    rightModel  = stdOnLeft ? 'projection_alpha'  : 'projection_only';
+  }
+
+  // Build presentation payload depending on format
+  var leftPayload,rightPayload;
+  if(format==='top_bottom_bars'){
+    var nEach=(comp&&comp.n_per_side)||5;
+    nEach=Math.min(nEach,Math.floor(inputs.K/2));
+    leftPayload=buildTopBottom(scoresLeft,inputs.dims,nEach);
+    rightPayload=buildTopBottom(scoresRight,inputs.dims,nEach);
+  }else{
+    var nCap=Math.min(nShow,inputs.K);
+    leftPayload=buildInferences(scoresLeft,inputs.dims,nCap);
+    rightPayload=buildInferences(scoresRight,inputs.dims,nCap);
+  }
+  evalState={
+    eval_format: format,
+    fit_duration_ms: fitMs,
+    lambda_partial: lamP,
+    feedback_alpha: isChoiceOnly?null:muPrior,
+    is_baseline_check: isChoiceOnly,
+    n_dimensions_shown: format==='top_bottom_bars'?(2*((comp&&comp.n_per_side)||5)):Math.min(nShow,inputs.K),
+    has_prior: inputs.hasPrior,
+    left_model: leftModel,
+    right_model: rightModel,
+    left_payload:  leftPayload,
+    right_payload: rightPayload,
+    rating: null,
+    rating_numeric: null,
+    response_time_ms: null,
+    started_at: Date.now(),
+    _betaProj: betaProj,
+    _betaAlpha: betaAlpha,
+    _betaRand: betaRand,
+  };
+  // Expose to window for parity verification with test_eval_parity.py.
+  // Will be cleared on finishExperiment.
+  try{
+    window.__lastEvalResult={
+      betaProj:betaProj,betaAlpha:betaAlpha,betaRand:betaRand,
+      leftModel:leftModel,rightModel:rightModel,
+      hasPrior:inputs.hasPrior,isChoiceOnly:isChoiceOnly,
+      betaPrior:inputs.betaPrior
+    };
+  }catch(e){}
+  renderEvaluation();
+}
+
+var LIKERT_LEVELS=[
+  {key:'A_much_better',     label:'is much better',     side:'A', value:-3},
+  {key:'A_better',          label:'is better',          side:'A', value:-2},
+  {key:'A_slightly_better', label:'is slightly better', side:'A', value:-1},
+  {key:'B_slightly_better', label:'is slightly better', side:'B', value: 1},
+  {key:'B_better',          label:'is better',          side:'B', value: 2},
+  {key:'B_much_better',     label:'is much better',     side:'B', value: 3},
+];
+
+function renderInferenceList(infs){
+  var h='<ul class="eval-list">';
+  infs.forEach(function(inf){
+    h+='<li>You <span class="cat-word">'+esc(inf.phrase)+'</span> '+esc(inf.dim_name)+'.</li>';
+  });
+  h+='</ul>';
+  return h;
+}
+
+function renderTopBottomBars(tb,labels){
+  var maxAbs=0;
+  tb.most.concat(tb.least).forEach(function(d){if(Math.abs(d.s)>maxAbs)maxAbs=Math.abs(d.s);});
+  if(maxAbs<=0)maxAbs=1e-9;
+  function row(d,kind){
+    // Diverging bar: each side fills up to 50% of the track from the midpoint outward.
+    var pct=Math.max(1.5,Math.round(Math.abs(d.s)/maxAbs*50*10)/10);
+    return '<li><span class="dim-name">'+esc(d.name)+'</span><div class="bar-track"><div class="bar-fill '+kind+'" style="width:'+pct+'%"></div></div></li>';
+  }
+  var h='';
+  h+='<div class="eval-section-label">'+esc(labels.most)+'</div><ul class="eval-bars">';
+  tb.most.forEach(function(d){h+=row(d,'pos');});
+  h+='</ul>';
+  h+='<div class="eval-section-label bottom">'+esc(labels.least)+'</div><ul class="eval-bars">';
+  tb.least.forEach(function(d){h+=row(d,'neg');});
+  h+='</ul>';
+  return h;
+}
+
+function renderEvaluation(){
+  var st=evalState,comp=(experimentConfig&&experimentConfig.comparison)||{};
+  var labels={
+    most: comp.most_valued_label||'Most valued',
+    least: comp.least_valued_label||'Least valued',
+  };
+  var h='<div class="eval-intro"><h1>Compare these two summaries</h1>';
+  h+='<p>Below are two summaries of what we learned about your preferences from your choices.</p>';
+  h+='<p>Read both, then tell us which feels more accurate.</p></div>';
+  h+='<div class="eval-grid">';
+  function colHTML(label,payload){
+    if(st.eval_format==='top_bottom_bars')return renderTopBottomBars(payload,labels);
+    return renderInferenceList(payload);
+  }
+  h+='<div class="eval-col"><div class="eval-col-header">Summary A</div>'+colHTML('A',st.left_payload)+'</div>';
+  h+='<div class="eval-col"><div class="eval-col-header">Summary B</div>'+colHTML('B',st.right_payload)+'</div>';
+  h+='</div>';
+  h+='<div class="likert-prompt">Which summary feels more accurate?</div>';
+  h+='<div class="likert-row">';
+  LIKERT_LEVELS.forEach(function(lv){
+    var arrow=lv.side==='A'?'A':'B';
+    h+='<button class="likert-btn" data-key="'+lv.key+'" data-value="'+lv.value+'"><span class="arrow">'+arrow+'</span>'+esc(lv.label)+'</button>';
+  });
+  h+='</div>';
+  h+='<div class="submit-row"><button class="btn" id="evalSubmit" disabled>Submit</button></div>';
+  app.innerHTML=h;
+  window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();
+  var selected=null;
+  app.querySelectorAll('.likert-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      app.querySelectorAll('.likert-btn').forEach(function(b){b.classList.remove('selected');});
+      btn.classList.add('selected');
+      selected={key:btn.dataset.key,value:parseInt(btn.dataset.value,10)};
+      document.getElementById('evalSubmit').disabled=false;
+    });
+  });
+  document.getElementById('evalSubmit').addEventListener('click',function(){
+    if(!selected)return;
+    evalState.rating=selected.key;
+    evalState.rating_numeric=selected.value;
+    evalState.response_time_ms=Date.now()-evalState.started_at;
+    proceedAfterEval();
+  });
+}
+
+function proceedAfterEval(){
+  if(predictionState){finishExperiment();return;}
+  startPrediction();
+}
+
+// ===== Prediction-comparison screen (two-trial, single-model-per-trial) =====
+//   Picks TWO different held-out pairs (where baseline and augmented disagree
+//   when possible). On each screen the user chooses an option, then sees ONE
+//   model's prediction + a 6-point Likert. Order of which model is rated
+//   first is randomized per participant. This avoids the awkwardness of
+//   rating two predictions on the same problem and gives a clean within-
+//   subject paired comparison across two distinct pairs.
+//
+//   Models per condition:
+//     choice_only           -> baseline=random_projection, augmented=projection_only
+//     inference_affirm/cat. -> baseline=projection_only,   augmented=projection_alpha
+//
+//   Pair selection priority (top-2 picked by joint criterion):
+//     1. unseen + disagreement
+//     2. seen   + disagreement
+//     3. unseen + (any)
+//     4. seen   + (any)
+//   Within each tier, sort by max(|baseline_diff|, |augmented_diff|) so
+//   both models are confident on the chosen pairs.
+
+function findTwoComparisonPairs(betaB,betaA,projKeyB,projKeyA){
+  if(!trialProjections||!Array.isArray(trialProjections))return [];
+  if(!Array.isArray(betaB)||!Array.isArray(betaA))return [];
+  if(betaB.length===0||betaA.length===0)return [];
+  var seen={};assignedTrialIndices.forEach(function(pi){seen[pi]=true;});
+  var all=[];
+  for(var pi=0;pi<trialProjections.length;pi++){
+    var tp=trialProjections[pi];if(!tp)continue;
+    var bp=tp[projKeyB],ap=tp[projKeyA];
+    if(!Array.isArray(bp)||!Array.isArray(ap))continue;
+    if(bp.length!==betaB.length||ap.length!==betaA.length)continue;
+    if(!trials[pi]||!trials[pi].option_a||!trials[pi].option_b)continue;
+    var bd=0;for(var k=0;k<betaB.length;k++)bd+=betaB[k]*bp[k];
+    var ad=0;for(var k2=0;k2<betaA.length;k2++)ad+=betaA[k2]*ap[k2];
+    all.push({pi:pi,baselineDiff:bd,augmentedDiff:ad,
+              disagree:(bd>=0)!==(ad>=0),unseen:!seen[pi]});
+  }
+  // Sort: unseen > seen, then disagree > agree, then max(|base|,|aug|) desc.
+  all.sort(function(a,b){
+    if(a.unseen!==b.unseen)return a.unseen?-1:1;
+    if(a.disagree!==b.disagree)return a.disagree?-1:1;
+    var ma=Math.max(Math.abs(a.baselineDiff),Math.abs(a.augmentedDiff));
+    var mb=Math.max(Math.abs(b.baselineDiff),Math.abs(b.augmentedDiff));
+    return mb-ma;
+  });
+  return all.slice(0,2);
+}
+
+function startPrediction(){
+  if(!evalState){predictionState={skipped:'no_eval_state'};finishExperiment();return;}
+  if(!trialProjections){predictionState={skipped:'missing_trial_projections'};finishExperiment();return;}
+  var isChoiceOnly=(evalState.is_baseline_check===true);
+  var betaB=null,betaA=null,projKeyB,projKeyA,baselineModel,augmentedModel;
+  if(isChoiceOnly){
+    betaB=evalState._betaRand;betaA=evalState._betaProj;
+    projKeyB='random_projection';projKeyA='raw_projection';
+    baselineModel='random_projection';augmentedModel='projection_only';
+  }else if(evalState._betaAlpha){
+    betaB=evalState._betaProj;betaA=evalState._betaAlpha;
+    projKeyB='raw_projection';projKeyA='raw_projection';
+    baselineModel='projection_only';augmentedModel='projection_alpha';
+  }else{
+    // Inference condition with no feedback received -> nothing to compare against.
+    predictionState={skipped:'no_augmented_model'};finishExperiment();return;
+  }
+  if(!Array.isArray(betaB)||!Array.isArray(betaA)||betaB.length===0||betaA.length===0){
+    predictionState={skipped:'no_beta'};finishExperiment();return;
+  }
+  var pairs=findTwoComparisonPairs(betaB,betaA,projKeyB,projKeyA);
+  if(pairs.length<2){
+    predictionState={skipped:'insufficient_pairs',n_pairs:pairs.length};finishExperiment();return;
+  }
+
+  // Randomize role order: which model's prediction is shown FIRST.
+  // Hash on participantId so the assignment is deterministic per participant
+  // but balanced across the cohort.
+  var augFirst=(hashStr(participantId+'_predorder')%2)===0;
+  var roles=augFirst?['augmented','baseline']:['baseline','augmented'];
+
+  // Build the two trial entries. Each is associated with one model role.
+  var ptrials=[];
+  for(var i=0;i<2;i++){
+    var pair=pairs[i];
+    var role=roles[i];
+    var modelName=role==='augmented'?augmentedModel:baselineModel;
+    var basePred=pair.baselineDiff>=0?'a':'b';
+    var augPred =pair.augmentedDiff>=0?'a':'b';
+    var modelPred=role==='augmented'?augPred:basePred;
+    ptrials.push({
+      role:role,
+      model:modelName,
+      pair_index:pair.pi,
+      trial_id:trials[pair.pi].trial_id||null,
+      baseline_diff:Math.round(pair.baselineDiff*1e4)/1e4,
+      augmented_diff:Math.round(pair.augmentedDiff*1e4)/1e4,
+      disagreement:pair.disagree,
+      baseline_predicts:basePred,
+      augmented_predicts:augPred,
+      model_predicts:modelPred,
+      rating:null,
+      rating_numeric:null,
+      rating_label:null,
+      response_time_ms:null,
+      started_at:null,
+    });
+  }
+
+  predictionState={
+    baseline_model:baselineModel,
+    augmented_model:augmentedModel,
+    role_order:roles,
+    n_trials:2,
+    current_index:0,
+    started_at:Date.now(),
+    trials:ptrials,
+  };
+  renderPredictionTrial();
+}
+
+var ACCURACY_LEVELS=[
+  {key:'not_at_all',     label:'Not at all accurate',  value:1},
+  {key:'mostly_inacc',   label:'Mostly inaccurate',    value:2},
+  {key:'slightly_inacc', label:'Slightly inaccurate',  value:3},
+  {key:'slightly_acc',   label:'Slightly accurate',    value:4},
+  {key:'mostly_acc',     label:'Mostly accurate',      value:5},
+  {key:'very_acc',       label:'Very accurate',        value:6},
+];
+
+function renderPredictionTrial(){
+  var st=predictionState;
+  var idx=st.current_index;
+  var pt=st.trials[idx];
+  if(!pt.started_at)pt.started_at=Date.now();
+  var trial=trials[pt.pair_index];
+  var stepLabel='Final question '+(idx+1)+' of '+st.n_trials;
+  var h='<div class="eval-intro"><h1>'+esc(stepLabel)+'</h1>';
+  if(idx===0){
+    h+='<p>For these final pairs, we\u2019ve predicted which option you would choose. The option highlighted in blue is <strong>our prediction</strong>. Rate how accurate it is.</p>';
+  }else{
+    h+='<p>One more. The option highlighted in blue is <strong>our prediction</strong>. Rate how accurate it is.</p>';
+  }
+  h+='</div>';
+  if(trial.situation)h+='<div class="situation">'+esc(trial.situation)+'</div>';
+
+  function predictionCard(key,opt,isPrediction){
+    var card=buildCard(key,opt);
+    var cls=isPrediction?'option-card pred-selected':'option-card pred-other';
+    card=card.replace('class="option-card"','class="'+cls+'"');
+    if(isPrediction)card='<div class="pred-badge">Our prediction</div>'+card;
+    else card='<div class="pred-badge pred-badge-empty">&nbsp;</div>'+card;
+    return '<div class="pred-card-wrap">'+card+'</div>';
+  }
+  var aIsPred=(pt.model_predicts==='a');
+  h+='<div class="options pred-options">'+predictionCard('a',trial.option_a,aIsPred)+predictionCard('b',trial.option_b,!aIsPred)+'</div>';
+
+  h+='<div class="likert-prompt">How accurate is our prediction?</div>';
+  h+='<div class="likert-row accuracy-row">';
+  ACCURACY_LEVELS.forEach(function(lv){
+    h+='<button class="likert-btn" data-key="'+lv.key+'" data-value="'+lv.value+'">'+esc(lv.label)+'</button>';
+  });
+  h+='</div>';
+  h+='<div class="submit-row"><button class="btn" id="predSubmit" disabled>'+(idx<st.n_trials-1?'Continue':'Submit')+'</button></div>';
+  app.innerHTML=h;
+  window.scrollTo({top:0,behavior:'smooth'});window.__scrollParentToTop&&window.__scrollParentToTop();
+
+  app.querySelectorAll('.likert-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      app.querySelectorAll('.likert-btn').forEach(function(b){b.classList.remove('selected');});
+      btn.classList.add('selected');
+      pt._rating_key=btn.dataset.key;
+      pt._rating_value=parseInt(btn.dataset.value,10);
+      pt._rating_label=btn.textContent.trim();
+      document.getElementById('predSubmit').disabled=false;
+    });
+  });
+  document.getElementById('predSubmit').addEventListener('click',submitPredictionTrial);
+}
+
+function submitPredictionTrial(){
+  var st=predictionState;
+  var pt=st.trials[st.current_index];
+  if(!pt._rating_key)return;
+  pt.rating=pt._rating_key;
+  pt.rating_numeric=pt._rating_value;
+  pt.rating_label=pt._rating_label;
+  pt.response_time_ms=Date.now()-pt.started_at;
+  delete pt._rating_key;delete pt._rating_value;delete pt._rating_label;
+  st.current_index++;
+  if(st.current_index<st.n_trials){
+    renderPredictionTrial();
+  }else{
+    finishExperiment();
+  }
+}
+
+function esc(s){if(s==null)return'';var d=document.createElement('div');d.textContent=String(s);return d.innerHTML}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return Math.abs(h)}
+function seedRandom(seed){var s=seed|0;return function(){s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(arr,rng){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a}
+})();
+</script>
+</body>
+</html>

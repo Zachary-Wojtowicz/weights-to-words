@@ -1,0 +1,16 @@
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Four example domains where the pipeline was applied: moral dilemmas, movies, wines, and LLM responses. Cov.\ is the fraction of choice variance captured by the rank-$K$ basis; $r_K$ is the cumulative variance ratio against the rank-$K$ PCA optimum; Indep.\ is the mean per-dimension independence (\S\ref{sec:decomp}).}
+  \label{tab:domains}
+  \begin{tabularx}{\linewidth}{@{}l c >{\raggedright\arraybackslash}X c c c@{}}
+    \toprule
+    Domain & $K$ & Example dimensions & Cov. & $r_K$ & Indep. \\
+    \midrule
+    Moral dilemmas & 10 & moral integrity, social harmony, formality avoidance, tradition adherence, efficiency, privacy, $\ldots$ & 0.151 & 57.8\% & 0.876 \\
+    Movies & 10 & emotional depth, action intensity, humor intensity, historical authenticity, suspense/atmosphere, sci-fi/fantasy worldbuilding, $\ldots$ & 0.146 & 46.8\% & 0.835 \\
+    Wines & 15 & fruit intensity, body and structure, acidity, oak influence, sweetness, aromatic complexity, $\ldots$ & 0.172 & 53.0\% & 0.902 \\
+    LLM responses & 15 & conciseness, structure, actionability, clarity, emotional resonance, depth, $\ldots$ & 0.062 & 14.4\% & 0.540 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

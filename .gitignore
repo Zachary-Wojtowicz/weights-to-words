@@ -1,0 +1,101 @@
+# =============================================================================
+# Operating system / editor / tooling junk
+# =============================================================================
+.DS_Store
+__MACOSX/
+._*
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+desktop.ini
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# Python: bytecode, virtualenvs, build artifacts, caches
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+.venv/
+venv/
+env/
+.codex-venv/
+
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# =============================================================================
+# Server launch infrastructure (all shipped, all generic — no cluster details)
+# serve.sh is a generic reference launcher (vLLM, env-overridable models/ports);
+# discover_servers.py is a localhost port probe; embed/server/ is a
+# dependency-light reference embedder. The run_*.sh pipeline scripts depend on
+# them and they contain no cluster-specific details.
+# =============================================================================
+
+# =============================================================================
+# Downloaded source corpora
+# Large raw datasets pulled from public sources by the prepare scripts.
+# Regenerate via:
+#   python datasets/prepare_dailydilemmas.py
+#   python datasets/prepare_wines.py
+#   (movielens-32m source: https://grouplens.org/datasets/movielens/32m/)
+# =============================================================================
+datasets/movielens-32m-enriched.csv
+datasets/wines-prepared.csv
+datasets/dailydilemmas-actions.csv
+datasets/dailydilemmas-pairs.csv
+
+# =============================================================================
+# Large derived / regenerable artifacts
+# Per-domain curated CSVs and embeddings under datasets/<domain>/ are kept,
+# since regenerating embeddings requires a vLLM endpoint. Uncomment any of
+# the rules below to drop those too.
+# =============================================================================
+# datasets/*/*-embedded.parquet
+# datasets/*/selected_*.parquet
+
+# Raw pairwise judgments from the LLM-as-judge stage are large (~50 MB for
+# coalign_50). The downstream bt_scores.csv is the useful artifact; the
+# pairwise judgments are kept only for re-fitting BT with different settings.
+method_llm_gen/outputs/*/pairwise_judgments.csv
+method_llm_gen/outputs/*/direct_scores.csv
+
+# LLM persona-simulation API cache: committed (trimmed to the deployed top-3
+# visible dimensions) so the persona simulation is replayable offline without
+# the instruct endpoint.
+
+# =============================================================================
+# Run-time logs and scratch
+# =============================================================================
+*.log
+logs/
+tmp/
+scratch/
+
+# Model checkpoints (if any future runs land them in-tree).
+*.pt
+*.pth
+*.safetensors
+*.bin
+!web-interface/outputs/*/option_gram.bin
+!web-interface/outputs/*/delta_gram.bin

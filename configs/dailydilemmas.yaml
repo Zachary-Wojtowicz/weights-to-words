@@ -1,0 +1,55 @@
+# Pipeline config: dailydilemmas
+#
+# Moral-dilemmas domain (DailyDilemmas; Chiu et al. 2024). Each dilemma is an
+# everyday situation with two opposing actions (to_do / not_to_do), so the
+# corpus is pair-structured like coalign_50 rather than option-based like
+# movies / wines.
+#
+# This is one of the two deployed online studies (N=450): 20 dimensions are
+# discovered and the top 10 (by projection variance) are surfaced in the
+# experiment, matching the deployed dilemmas study.
+#
+# Prerequisites:
+#   python datasets/prepare_dailydilemmas.py    # fetches kellycyy/daily_dilemmas
+#
+# Run with: ./run_dailydilemmas.sh
+#   The bespoke script reads the per-stage configs
+#   method_llm_examples/configs/dailydilemmas.json and
+#   method_llm_gen/configs/dailydilemmas.json directly; this file documents the
+#   canonical parameters in one place, consistent with the other three domains.
+
+name: dailydilemmas
+domain: everyday moral dilemmas
+domain_item: action
+choice_context: Which action is more ethical or understandable?
+
+# Input data — individual actions for embedding and scoring
+input_csv: datasets/dailydilemmas-actions.csv
+template_file: datasets/dailydilemmas_prompt.txt
+id_column: action_id
+text_column: text
+display_column: description
+
+# Pair data — opposing-action pairs for dimension discovery and trials
+pairs_csv: datasets/dailydilemmas-pairs.csv
+
+# Selection — number of dilemmas (actions = 2x); 150 dilemmas -> 300 actions
+num_dilemmas: 150
+max_options: 300
+
+# Dimension discovery
+num_dimensions: 20
+num_themes: 50
+reasons_per_side: 5
+pair_appearances_per_option: 30
+
+# Experiment — top-N dimensions surfaced in the deployed study (by projection
+# variance, selected from num_dimensions). The deployed dilemmas study used 10.
+n_dims_deployed: 10
+trials_per_participant: 30
+
+# Infrastructure
+max_workers: 32
+seed: 42
+embedding_model: Qwen/Qwen3-Embedding-8B
+instruct_model: Qwen/Qwen3-32B

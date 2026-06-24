@@ -1,0 +1,43 @@
+{
+  "dataset": "dilemmas",
+  "deployed": {
+    "alpha": 2.0,
+    "lambda": 0.01
+  },
+  "per_condition_optimum": {
+    "inference_affirm": {
+      "scheme": "sign_uniform",
+      "alpha": 5.0,
+      "lam": 0.01,
+      "mean_diff": 0.02534246575342466,
+      "ci_half": 0.015315813254472338,
+      "sem": 0.007749115410263534,
+      "n": 146
+    },
+    "inference_categories": {
+      "scheme": "linear_uniform",
+      "alpha": 0.3,
+      "lam": 0.01,
+      "mean_diff": 0.02218543046357617,
+      "ci_half": 0.019968094908097204,
+      "sem": 0.010105795351609399,
+      "n": 151
+    }
+  },
+  "single_alpha_optimum": {
+    "scheme": "linear_uniform",
+    "alpha": 0.3,
+    "lambda": 0.01,
+    "pooled_mean": 0.02373737373737374,
+    "per_condition": [
+      {
+        "n": 146,
+        "mean_diff": 0.025342465753424658
+      },
+      {
+        "n": 151,
+        "mean_diff": 0.02218543046357617
+      }
+    ]
+  }
+}

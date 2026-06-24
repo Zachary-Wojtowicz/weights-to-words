@@ -1,0 +1,38 @@
+JUDGE_SCORING_PROMPT_TEMPLATE = """\
+You are scoring one option on one preference dimension.
+
+--- DIMENSION ---
+Name: {name}
+Score 0 — {low_label}: {low_description}
+Score 5 — {high_label}: {high_description}
+Scoring guidance: {scoring_guidance}
+
+--- CALIBRATION ANCHORS ---
+Example scoring low (≈ 1): {low_example}
+Example scoring high (≈ 4): {high_example}
+
+--- SCORING RULES ---
+Use integer scores only: 0, 1, 2, 3, 4, 5.
+- 0-1: very little or none of this quality
+- 2-3: moderate or mixed presence
+- 4-5: strongly exhibits this quality
+Reserve 0 and 5 for strong, unambiguous cases.
+
+--- OPTION TO SCORE ---
+{option_text}
+
+--- RESPONSE FORMAT ---
+Return valid JSON only (no markdown fences, no extra keys):
+{{
+  "dimension_id": {dimension_id},
+  "score": <0 | 1 | 2 | 3 | 4 | 5>,
+  "justification": "<one short sentence with evidence from the option>",
+  "zero_reason": "<midpoint | not_applicable | uncertain | null>"
+}}
+
+Rules for zero_reason:
+- Use "midpoint" when score is 2 or 3 due to mixed signals.
+- Use "not_applicable" if the dimension does not meaningfully apply.
+- Use "uncertain" if evidence is insufficient.
+- Otherwise use null.
+"""

@@ -1,0 +1,303 @@
+{
+  "domain": "movies",
+  "choice_context": "Which movie would you rather watch right now?",
+  "num_trials_per_participant": 20,
+  "top_k_sliders": 3,
+  "conditions": {
+    "choice_only": {
+      "label": "Choice Only",
+      "description": "Binary choice, no dimension information shown.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false
+    },
+    "inference_affirm": {
+      "label": "Inferences: Affirm / Remove",
+      "description": "Affirm or remove model inferences about your preferences.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false,
+      "show_inferences": "affirm"
+    },
+    "inference_categories": {
+      "label": "Inferences: Category Selection",
+      "description": "Adjust the category for each inference about your preferences.",
+      "show_sliders": false,
+      "sliders_adjustable": false,
+      "show_checkboxes": false,
+      "show_inferences": "categories"
+    }
+  },
+  "default_condition": "inference_categories",
+  "slider_range": [
+    -100,
+    100
+  ],
+  "dimensions": [
+    {
+      "id": "dim_1",
+      "dimension_id": 1,
+      "name": "Emotional Depth",
+      "low_label": "Emotionally Neutral",
+      "high_label": "Highly Emotional",
+      "scoring_guidance": "Rate based on presence of complex emotional character arcs and thematic depth"
+    },
+    {
+      "id": "dim_2",
+      "dimension_id": 2,
+      "name": "Action Intensity",
+      "low_label": "Low Action",
+      "high_label": "High-Intensity Action",
+      "scoring_guidance": "Rate based on frequency and kinetic energy of action sequences"
+    },
+    {
+      "id": "dim_3",
+      "dimension_id": 3,
+      "name": "Humor Intensity",
+      "low_label": "Not Humorous",
+      "high_label": "Very Humorous",
+      "scoring_guidance": "Rate based on presence and prominence of comedic elements"
+    },
+    {
+      "id": "dim_4",
+      "dimension_id": 4,
+      "name": "Historical Authenticity",
+      "low_label": "Modernized",
+      "high_label": "Highly Authentic",
+      "scoring_guidance": "Rate based on period detail accuracy and commitment"
+    },
+    {
+      "id": "dim_6",
+      "dimension_id": 6,
+      "name": "Suspense/Atmosphere",
+      "low_label": "Low Tension",
+      "high_label": "Highly Suspenseful",
+      "scoring_guidance": "Rate based on sustained tension and atmospheric quality"
+    },
+    {
+      "id": "dim_8",
+      "dimension_id": 8,
+      "name": "Sci-Fi/Fantasy Worldbuilding",
+      "low_label": "Minimal Worldbuilding",
+      "high_label": "Rich Worldbuilding",
+      "scoring_guidance": "Rate based on depth of speculative world construction"
+    },
+    {
+      "id": "dim_11",
+      "dimension_id": 11,
+      "name": "Survival/Stress Scenarios",
+      "low_label": "Low Stress",
+      "high_label": "High-Stress Survival",
+      "scoring_guidance": "Rate based on prominence of survival challenges"
+    },
+    {
+      "id": "dim_12",
+      "dimension_id": 12,
+      "name": "Visual Spectacle",
+      "low_label": "Minimal Visuals",
+      "high_label": "High Visual Impact",
+      "scoring_guidance": "Rate based on visual creativity and technical execution"
+    },
+    {
+      "id": "dim_19",
+      "dimension_id": 19,
+      "name": "Adventure Scope",
+      "low_label": "Local Scope",
+      "high_label": "Grand Adventure",
+      "scoring_guidance": "Rate based on scale of exploration and journey elements"
+    },
+    {
+      "id": "dim_25",
+      "dimension_id": 25,
+      "name": "Family-Friendly Content",
+      "low_label": "Adult-Oriented",
+      "high_label": "Strong Family-Friendly",
+      "scoring_guidance": "Rate based on explicit family-friendly design"
+    }
+  ],
+  "gram_matrix": [
+    [
+      1.0,
+      -0.287285,
+      -0.260294,
+      0.295943,
+      -0.090283,
+      0.019666,
+      -0.221957,
+      -0.0935,
+      -0.05024,
+      -0.200672
+    ],
+    [
+      -0.287285,
+      1.0,
+      -0.071061,
+      -0.019358,
+      0.141426,
+      0.070469,
+      0.559018,
+      0.456593,
+      0.27917,
+      0.042536
+    ],
+    [
+      -0.260294,
+      -0.071061,
+      1.0,
+      -0.096968,
+      -0.358195,
+      -0.088465,
+      -0.260676,
+      -0.08749,
+      -0.040178,
+      0.27226
+    ],
+    [
+      0.295943,
+      -0.019358,
+      -0.096968,
+      1.0,
+      0.088716,
+      -0.183513,
+      0.034428,
+      -0.021516,
+      -0.031078,
+      -0.08355
+    ],
+    [
+      -0.090283,
+      0.141426,
+      -0.358195,
+      0.088716,
+      1.0,
+      0.147333,
+      0.523919,
+      0.01553,
+      -0.067222,
+      -0.31363
+    ],
+    [
+      0.019666,
+      0.070469,
+      -0.088465,
+      -0.183513,
+      0.147333,
+      1.0,
+      0.104389,
+      0.404085,
+      0.456539,
+      0.110506
+    ],
+    [
+      -0.221957,
+      0.559018,
+      -0.260676,
+      0.034428,
+      0.523919,
+      0.104389,
+      1.0,
+      0.19546,
+      0.107706,
+      -0.111169
+    ],
+    [
+      -0.0935,
+      0.456593,
+      -0.08749,
+      -0.021516,
+      0.01553,
+      0.404085,
+      0.19546,
+      1.0,
+      0.469675,
+      0.217772
+    ],
+    [
+      -0.05024,
+      0.27917,
+      -0.040178,
+      -0.031078,
+      -0.067222,
+      0.456539,
+      0.107706,
+      0.469675,
+      1.0,
+      0.135516
+    ],
+    [
+      -0.200672,
+      0.042536,
+      0.27226,
+      -0.08355,
+      -0.31363,
+      0.110506,
+      -0.111169,
+      0.217772,
+      0.135516,
+      1.0
+    ]
+  ],
+  "inference_categories": [
+    {
+      "key": "skip",
+      "phrase": "prefer to skip",
+      "label": "Prefer to skip"
+    },
+    {
+      "key": "not_into",
+      "phrase": "aren\u2019t into",
+      "label": "Aren\u2019t into"
+    },
+    {
+      "key": "indifferent",
+      "phrase": "are indifferent to",
+      "label": "Indifferent"
+    },
+    {
+      "key": "like",
+      "phrase": "like",
+      "label": "Like"
+    },
+    {
+      "key": "love",
+      "phrase": "love",
+      "label": "Love"
+    }
+  ],
+  "num_training_trials": 5,
+  "categorization": "perdim",
+  "instructions": {
+    "training": "<h1>Practice</h1><p>Before the main task, you\u2019ll do a few short <strong>practice trials</strong> to learn the preference dimensions used in this study.</p><p>Each practice trial shows one dimension and asks which option is more aligned with it. After you click, we\u2019ll tell you whether you were right.</p>",
+    "feedback": "<h1>Main Task</h1><p>You will be shown pairs of options. For each pair, <strong>click the one you prefer</strong>.</p>"
+  },
+  "comparison": {
+    "lambda_standard": 0.005,
+    "lambda_partial": 0.005,
+    "gamma": 1.0,
+    "feedback_alpha": 1.0,
+    "slider_prior_weight": 1.0,
+    "n_dimensions_shown": 10,
+    "eval_format": "top_bottom_bars",
+    "n_per_side": 5,
+    "most_valued_label": "Most valued",
+    "least_valued_label": "Least valued",
+    "show_for_conditions": [
+      "inference_affirm",
+      "inference_categories"
+    ]
+  },
+  "n_dims": 10,
+  "n_dims_full": 25,
+  "selected_dim_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    11,
+    18,
+    24
+  ]
+}

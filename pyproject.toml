@@ -1,0 +1,39 @@
+[project]
+name = "w2w"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "openai>=2.29.0",
+    "pyarrow>=23.0.1",
+    "scikit-learn>=1.8.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+# Analysis + plotting (experiments/).
+analysis = [
+    "pandas>=2.0.0",
+    "matplotlib>=3.8.0",
+    "scipy>=1.12.0",
+]
+# Local embedding server (embed/server/server.py) — only needed if you serve the
+# Qwen3-Embedding-8B encoder yourself instead of pointing at a vLLM/hosted endpoint.
+serve = [
+    "torch>=2.2.0",
+    "transformers>=4.44.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "pydantic>=2.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# Expose the importable `w2w` API package (the clean library entry point that
+# re-exports the estimator/direction/metric functions; see w2w/__init__.py).
+# Scoped explicitly so setuptools does not try to package the pipeline's many
+# top-level script directories.
+[tool.setuptools]
+packages = ["w2w"]

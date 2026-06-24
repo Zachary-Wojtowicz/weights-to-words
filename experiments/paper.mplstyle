@@ -1,0 +1,89 @@
+# paper.mplstyle — portable publication-figure style (matplotlib-native).
+#
+# PORTABLE: copy this file together with figstyle.py into any project. Apply via
+# `figstyle.use()` (preferred — it locates this file regardless of cwd) or, if
+# you only want the rcParams, `plt.style.use(".../paper.mplstyle")`.
+#
+# The figures are authored at large physical sizes (~7in per panel) and scaled
+# down to column width in LaTeX, so the point sizes below are deliberately big.
+
+# ---------------------------------------------------------------------------
+# Colour cycle — Paul Tol "Muted" palette, with a clearer blue ('ours') for
+# separation from PCA purple. Order: gray, blue, green, olive, rose, purple,
+# cyan, sand (names mirror figstyle.GRAY/BLUE/GREEN/ORANGE/RED/PURPLE/SKYBLUE/YELLOW).
+# ---------------------------------------------------------------------------
+axes.prop_cycle: cycler('color', ['595959', '4477AA', '117733', '999933', 'CC6677', 'AA4499', '88CCEE', 'DDCC77'])
+
+# ---------------------------------------------------------------------------
+# Figure & save
+# ---------------------------------------------------------------------------
+figure.figsize:     7.3, 6.0
+figure.dpi:         150
+figure.titlesize:   32
+figure.titleweight: normal
+savefig.dpi:        300
+savefig.bbox:       tight
+savefig.pad_inches: 0.05
+
+# ---------------------------------------------------------------------------
+# Fonts. Palatino serif, to MATCH the paper body (which is set in Palatino via
+# mathpazo). macOS Palatino covers the Greek glyphs the labels use (Δ μ λ α),
+# so plain-text labels render in true Palatino. Figure labels therefore avoid
+# matplotlib mathtext (which has no Palatino math font): the few symbols are
+# written as unicode (Δ, k, K) so they render in Palatino too — mathtext.fontset
+# below (Computer Modern) is only a serif fallback for any stray $...$. Weight is
+# NORMAL throughout; legibility comes from size (figures are authored ~7in/panel
+# and downscaled to column width). TeX Gyre Pagella / DejaVu Serif are fallbacks
+# so the style still resolves on machines without Palatino.
+# ---------------------------------------------------------------------------
+font.family:     serif
+font.serif:      Palatino, Palatino Linotype, TeX Gyre Pagella, Book Antiqua, DejaVu Serif, serif
+font.sans-serif: Arial, Helvetica, TeX Gyre Heros, DejaVu Sans, sans-serif
+font.size:       27
+font.weight:     normal
+mathtext.fontset: cm
+
+# ---------------------------------------------------------------------------
+# Axes
+# ---------------------------------------------------------------------------
+axes.titlesize:    32
+axes.titleweight:  normal
+axes.titlepad:     16
+axes.labelsize:    28
+axes.labelweight:  normal
+axes.linewidth:    1.2
+axes.edgecolor:    333333
+axes.spines.top:   False
+axes.spines.right: False
+axes.axisbelow:    True
+axes.grid:         False
+
+# ---------------------------------------------------------------------------
+# Ticks
+# ---------------------------------------------------------------------------
+xtick.labelsize: 27
+ytick.labelsize: 27
+xtick.direction: out
+ytick.direction: out
+
+# ---------------------------------------------------------------------------
+# Lines & markers
+# ---------------------------------------------------------------------------
+lines.linewidth:       2.4
+lines.markersize:      7
+lines.markeredgewidth: 0
+errorbar.capsize:      3
+
+# ---------------------------------------------------------------------------
+# Legend
+# ---------------------------------------------------------------------------
+legend.fontsize:   24
+legend.frameon:    True
+legend.framealpha: 0.92
+legend.edgecolor:  cccccc
+
+# ---------------------------------------------------------------------------
+# Image defaults — perceptually-uniform sequential map for any imshow/pcolormesh.
+# (Diverging data should pass cmap=figstyle.DIVERGING explicitly.)
+# ---------------------------------------------------------------------------
+image.cmap: viridis

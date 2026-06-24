@@ -1,0 +1,63 @@
+You are helping design a preference elicitation study for rapid personalization.
+
+DOMAIN: {domain}
+CHOICE CONTEXT: {choice_context}
+NUMBER OF DIMENSIONS: {N}
+
+Core requirement: each dimension must encode a REAL TRADEOFF.
+For every dimension, both poles must be actively preferred by real people:
+- LOW-pole fans give up something the HIGH pole offers
+- HIGH-pole fans give up something the LOW pole offers
+
+Reject dimensions where one side is just objectively better (quality axes),
+for example "high quality vs low quality" or any near-universal preference.
+
+Design criteria:
+- Directional disagreement: people prefer opposite directions, not only different intensity
+- Consequential: helps predict pairwise choices
+- Specific: can be scored consistently from option text
+- Distinct: minimize redundancy across dimensions
+
+First write 2-4 sentences of reasoning about the key tradeoffs in this domain.
+Then produce exactly {N} dimensions.
+Then include a redundancy check with any correlated pairs and a disentanglement suggestion.
+
+Respond with valid JSON only (no markdown, no extra prose).
+
+{
+  "domain": string,
+  "choice_context": string,
+  "reasoning": string,
+  "dimensions": [
+    {
+      "id": integer,
+      "name": string,
+      "low_pole": {
+        "label": string,          // 2–5 word name for this end of the scale
+        "description": string,    // what an option at this pole looks like
+        "typical_person": string  // who tends to prefer this end
+      },
+      "high_pole": {
+        "label": string,
+        "description": string,
+        "typical_person": string
+      },
+      "example_contrast": {
+        "low_option": string,     // a concrete example option at the low pole
+        "high_option": string     // a concrete example option at the high pole
+      },
+      "articulability": "explicit" | "partially_explicit" | "implicit",
+      "estimated_variance": "mostly_between_person" | "mostly_between_option" | "both",
+      "scoring_guidance": string  // 1–2 sentences describing what distinguishes
+                                  // a 1 from a 4 from a 7 on this dimension,
+                                  // without mentioning scores explicitly
+    }
+  ],
+  "redundancy_check": [
+    {
+      "dimension_ids": [integer, integer],
+      "correlation_note": string,
+      "disentanglement_suggestion": string
+    }
+  ]
+}
